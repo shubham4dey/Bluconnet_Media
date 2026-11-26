@@ -37,14 +37,39 @@ function humanSummary(type, payload) {
   return `🔔 New ${type}${payload.isUpdate ? " (Updated)" : ""}\n${rows.join("\n")}`;
 }
 
+/* Clean, professional body for Blueprint Campaign notification emails only.
+   Shows exactly the five form fields plus lead source; every other lead
+   type keeps the full humanSummary formatting unchanged. */
+function blueprintEmailBody(payload) {
+  const website = payload.websiteUrl && payload.websiteUrl.trim()
+    ? payload.websiteUrl
+    : "Not provided";
+  return (
+    `Name: ${payload.name || ""}\n` +
+    `Business Email: ${payload.email || ""}\n` +
+    `Website URL: ${website}\n` +
+    `Phone Number: ${payload.phone || ""}\n` +
+    `Country: ${payload.country || ""}\n` +
+    `Lead Source: Blueprint Campaign`
+  );
+}
+
 /**
  * notifyAdmin("lead", { ...payload })
  * Never throws — safe to call without await.
  */
-async function notifyAdmin(type, payload) {
+async function notifyAdmin(type, payload, options = {}) {
   const settings = db.read("settings");
   const title = type.charAt(0).toUpperCase() + type.slice(1);
-  const summary = humanSummary(type, payload);
+
+  /* Blueprint Campaign leads get a clean body with only the five form
+     fields plus lead source. All other leads keep humanSummary. */
+  let summary;
+  if (payload.leadSource === "blueprint_campaign") {
+    summary = blueprintEmailBody(payload);
+  } else {
+    summary = humanSummary(type, payload);
+  }
 
   // 1. generic webhook
   const webhookUrl = settings.webhookUrl || process.env.WEBHOOK_URL;
@@ -70,10 +95,13 @@ async function notifyAdmin(type, payload) {
         );
         return;
       }
+      const subject =
+        options.subject ||
+        `[AI Assistant] New ${title} — ${payload.name || payload.email || "visitor"}${payload.isUpdate ? " (Updated)" : ""}`;
       const { data, error } = await resendClient.emails.send({
         from: process.env.FROM_EMAIL,
         to,
-        subject: `[AI Assistant] New ${title} — ${payload.name || payload.email || "visitor"}${payload.isUpdate ? " (Updated)" : ""}`,
+        subject,
         text: summary,
       });
 

@@ -15,6 +15,7 @@ const db = require("./config/database");
 const mysql = require("./config/mysql");
 const contacts = require("./models/contactModel");
 const subscribers = require("./models/subscriberModel");
+const blueprintLeads = require("./models/blueprintLeadModel");
 const newsModel = require("./models/newsModel");
 const { globalLimiter } = require("./middleware/rateLimit");
 const cloudinary = require("./services/cloudinary");
@@ -55,6 +56,24 @@ subscribers
   .catch((err) =>
     console.error(
       `[mysql] subscribers schema unavailable (${mysql.safeError(err)}) — run \`npm run migrate\` once MySQL is up`
+    )
+  );
+
+/* Blueprint Campaign leads live in MySQL (`blueprint_leads` table, migration 004).
+   Bootstrap it on every boot with the same best-effort pattern as `contacts` and
+   `subscribers`: a missing/unreachable database must never take the API down —
+   however, unlike other flows, a Blueprint submission is considered failed if the
+   MySQL insert itself fails (see submissionController.createLead). */
+blueprintLeads
+  .ensureSchema()
+  .then(() =>
+    console.log(
+      `[mysql] ${mysql.describeTarget()} — \`${blueprintLeads.TABLE}\` table ready`
+    )
+  )
+  .catch((err) =>
+    console.error(
+      `[mysql] blueprint_leads schema unavailable (${mysql.safeError(err)}) — run \`npm run migrate\` once MySQL is up`
     )
   );
 

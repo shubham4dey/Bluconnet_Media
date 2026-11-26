@@ -13,6 +13,7 @@
 const db = require("../config/database");
 const { validate, clientIp } = require("../middleware/validate");
 const { notifyAdmin, sendCustomerConfirmation } = require("../services/notify");
+const blueprintLeadModel = require("../models/blueprintLeadModel");
 
 function ok(res, record) {
   return res.json({ ok: true, id: record.id });
@@ -45,7 +46,7 @@ function clientInfo(req) {
 }
 
 /* ---------------- LEAD ---------------- */
-exports.createLead = (req, res) => {
+exports.createLead = async (req, res) => {
   const { ok: valid, data, errors } = validate(req.body, {
     name: { required: true, minLen: 2, label: "Name" },
     email: { required: true, email: true, label: "Email" },
@@ -61,14 +62,53 @@ exports.createLead = (req, res) => {
     device: { maxLen: 60 },
     browser: { maxLen: 60 },
     website: { maxLen: 0 }, // honeypot — must be empty
+    websiteUrl: { maxLen: 200 }, // optional website URL (Blueprint campaign)
+    leadSource: { maxLen: 60 }, // optional campaign source identifier
   });
   if (!valid) return bad(res, errors);
 
   const info = clientInfo(req);
+  const isBlueprint = data.leadSource === "blueprint_campaign";
   const duplicate = findDuplicateLead(data.email, data.phone);
 
+  let mysqlRecord = null;
+
+  /* Blueprint Campaign: MySQL storage is mandatory. MySQL is always checked
+     FIRST, before leads.json. If a matching MySQL record exists, update it;
+     otherwise insert it. Every MySQL lookup/insert/update is wrapped in
+     try/catch — on failure we return HTTP 500, never write to leads.json
+     only, and never report success to the visitor. */
+  if (isBlueprint) {
+    try {
+      const mysqlDuplicate = await blueprintLeadModel.findDuplicateBlueprintLead(data.email, data.phone);
+      if (mysqlDuplicate) {
+        mysqlRecord = await blueprintLeadModel.updateBlueprintLead(mysqlDuplicate.id, {
+          name: data.name,
+          email: data.email,
+          websiteUrl: data.websiteUrl,
+          phone: data.phone,
+          country: data.country,
+        });
+      } else {
+        mysqlRecord = await blueprintLeadModel.insertBlueprintLead({
+          name: data.name,
+          email: data.email,
+          websiteUrl: data.websiteUrl,
+          phone: data.phone,
+          country: data.country,
+        });
+      }
+    } catch (mysqlErr) {
+      console.error("[lead] Blueprint MySQL operation failed:", mysqlErr.message);
+      return res.status(500).json({
+        ok: false,
+        error: "Blueprint lead storage failed. Please try again.",
+      });
+    }
+  }
+
   if (duplicate) {
-    // Update existing lead with new info
+    // Update existing lead with new info (leads.json — CRM storage)
     const updated = db.update("leads", duplicate.id, {
       ...data,
       ip: info.ip,
@@ -78,7 +118,13 @@ exports.createLead = (req, res) => {
       status: "updated",
       updatedAt: new Date().toISOString(),
     });
-    notifyAdmin("lead", { ...updated, isUpdate: true });
+    if (isBlueprint) {
+      notifyAdmin("lead", { ...updated, isUpdate: true, mysqlId: mysqlRecord?.id }, {
+        subject: "New Blueprint Campaign Lead – BluConnet Media",
+      });
+    } else {
+      notifyAdmin("lead", { ...updated, isUpdate: true });
+    }
     return ok(res, updated);
   }
 
@@ -91,8 +137,14 @@ exports.createLead = (req, res) => {
     status: "new",
   });
 
-  // Send notifications
-  notifyAdmin("lead", record);
+  // Send notifications only after successful MySQL + leads.json storage.
+  if (isBlueprint) {
+    notifyAdmin("lead", { ...record, mysqlId: mysqlRecord?.id }, {
+      subject: "New Blueprint Campaign Lead – BluConnet Media",
+    });
+  } else {
+    notifyAdmin("lead", record);
+  }
   sendCustomerConfirmation("lead", record);
 
   return ok(res, record);
