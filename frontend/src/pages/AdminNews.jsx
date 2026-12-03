@@ -24,14 +24,22 @@ import {
 } from "../services/newsApi";
 import API_BASE from "../services/apiConfig";
 import { NEWS_THUMB_FALLBACK } from "../utils/newsImageFallback";
-
 const AdminNews = () => {
   const { isDarkMode } = useTheme();
   const navigate = useNavigate();
   const [newsList, setNewsList] = useState([]);
+  const visibleNews = Array.isArray(newsList) ? newsList : [];
+  console.log("[VISIBLE NEWS CHECK]", {
+    newsListLength: newsList.length,
+    visibleNewsLength: visibleNews.length,
+    titles: visibleNews.map((item) => item.title),
+  });
   const [imagePreview, setImagePreview] = useState(null);
   const [imageBase64, setImageBase64] = useState(null);
   const [editingId, setEditingId] = useState(null);
+
+  
+  
 
   const [formData, setFormData] = useState({
     title: "",
@@ -171,6 +179,12 @@ const AdminNews = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const handleEditorChange = (e) => {
+    setFormData({ ...formData, fullContent: e.target.value });
+  };
+
+
+
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -301,6 +315,8 @@ const AdminNews = () => {
     setPendingUpload(null);
     setUploadInProgress(false);
     setEditingId(item.id);
+
+
     setFormData({
       title: item.title,
       shortDesc: item.shortDesc,
@@ -425,11 +441,9 @@ const AdminNews = () => {
               <textarea
                 name="fullContent"
                 value={formData.fullContent}
-                onChange={handleChange}
+                onChange={handleEditorChange}
                 placeholder="Full Details"
-                required
-                rows="6"
-                className="w-full p-3 rounded-lg bg-transparent border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-emerald-500"
+                className="w-full p-3 min-h-[170px] rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent focus:outline-none text-gray-900 dark:text-white"
               />
 
               {/* Image Upload */}
@@ -525,15 +539,15 @@ const AdminNews = () => {
             className={`lg:col-span-2 p-4 md:p-6 rounded-2xl border ${isDarkMode ? "bg-[#0f1535] border-white/10" : "bg-white border-gray-200"} shadow-xl`}
           >
             <h2 className="text-lg md:text-xl font-bold mb-4">
-              Manage Existing News ({newsList.length})
+              Manage Existing News ({visibleNews.length})
             </h2>
             <div className="space-y-4 max-h-[450px] sm:max-h-[520px] lg:max-h-[600px] overflow-y-auto pr-1 md:pr-2">
-              {newsList.length === 0 ? (
+              {visibleNews.length === 0 ? (
                 <p className="text-center text-gray-500 py-8">
                   No news articles yet.
                 </p>
               ) : (
-                newsList.map((item) => (
+                visibleNews.map((item) => (
                   <div
                     key={item.id}
                     className={`flex flex-col md:flex-row gap-4 p-3 md:p-4 rounded-xl border ${isDarkMode ? "border-white/5 bg-white/5" : "border-gray-100 bg-gray-50"}`}
@@ -608,3 +622,5 @@ const AdminNews = () => {
 };
 
 export default AdminNews;
+
+

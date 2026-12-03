@@ -1,6 +1,24 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaChevronDown, FaChevronRight } from "react-icons/fa";
+import {
+  FaChevronDown,
+  FaChevronRight,
+  FaBullhorn,
+  FaLayerGroup,
+  FaThLarge,
+  FaEnvelope,
+  FaUsers,
+  FaFileAlt,
+  FaLink,
+  FaCode,
+  FaShareAlt,
+  FaDesktop,
+  FaSearch,
+  FaShoppingCart,
+  FaPalette,
+  FaChartBar,
+  FaMobileAlt,
+} from "react-icons/fa";
 import { Link, useLocation } from "react-router-dom";
 
 import logo from "../assets/img/logo.png";
@@ -62,64 +80,18 @@ const Navbar = () => {
       hasDropdown: true,
 
       items: [
-        {
-          name: "Email Marketing",
-          link: "/services/email",
-        },
-        {
-          name: "Lead Generation",
-          link: "/services/lead",
-        },
-        {
-          name: "Content Marketing",
-          link: "/services/content",
-        },
-        {
-          name: "Affiliate Marketing",
-          link: "/services/affiliate",
-        },
-        {
-          name: "HTML & WEB App",
-          link: "/services/html",
-        },
-        {
-          name: "Social Media Marketing",
-          link: "/services/social",
-        },
-
-        /* More submenu */
-        {
-          name: "More",
-          link: null,
-          hasSubmenu: true,
-
-          submenu: [
-            {
-              name: "Web Design & Development",
-              link: "/services/web",
-            },
-            {
-              name: "SEO Marketing",
-              link: "/services/seo",
-            },
-            {
-              name: "E-Commerce Marketing",
-              link: "/services/ecommerce",
-            },
-            {
-              name: "CRM & Graphic Designing",
-              link: "/services/crm",
-            },
-            {
-              name: "Data Analytics & Research",
-              link: "/services/analytics",
-            },
-            {
-              name: "Mobile Marketing",
-              link: "/services/mobile",
-            },
-          ],
-        },
+        { name: "Email Marketing", link: "/services/email" },
+        { name: "Lead Generation", link: "/services/lead" },
+        { name: "Content Marketing", link: "/services/content" },
+        { name: "Affiliate Marketing", link: "/services/affiliate" },
+        { name: "HTML & WEB App", link: "/services/html" },
+        { name: "Social Media Marketing", link: "/services/social" },
+        { name: "Web Design & Development", link: "/services/web" },
+        { name: "SEO Marketing", link: "/services/seo" },
+        { name: "E-Commerce Marketing", link: "/services/ecommerce" },
+        { name: "CRM & Graphic Designing", link: "/services/crm" },
+        { name: "Data Analytics & Research", link: "/services/analytics" },
+        { name: "Mobile Marketing", link: "/services/mobile" },
       ],
     },
 
@@ -159,14 +131,17 @@ const Navbar = () => {
         {
           name: "Affiliate SignUp",
           link: "https://bluconnet.affise.com/v2/sign/up",
+          Icon: FaLink,
         },
         {
           name: "Advertiser SignUp",
           link: "https://bluconnet.affise.com/v2/sign/up",
+          Icon: FaBullhorn,
         },
         {
           name: "Admin Panel",
           link: "/admin-news",
+          Icon: FaDesktop,
         },
       ],
     },
@@ -209,8 +184,8 @@ const Navbar = () => {
           location.pathname === subItem.link ||
           (subItem.hasSubmenu &&
             subItem.submenu?.some(
-              (nested) => location.pathname === nested.link
-            ))
+              (nested) => location.pathname === nested.link,
+            )),
       ) || false
     );
   };
@@ -265,41 +240,23 @@ const Navbar = () => {
       ? "bg-[#0a0e27]/100"
       : "bg-white/100";
 
-  const navBorder = isDarkMode
-    ? "border-[#d4e157]/20"
-    : "border-gray-200";
+  const navBorder = isDarkMode ? "border-[#d4e157]/20" : "border-gray-200";
 
-  const navShadow = isDarkMode
-    ? "shadow-[#d4e157]/5"
-    : "shadow-gray-300/50";
+  const navShadow = isDarkMode ? "shadow-[#d4e157]/5" : "shadow-gray-300/50";
 
-  const textColor = isDarkMode
-    ? "text-white"
-    : "text-gray-900";
+  const textColor = isDarkMode ? "text-white" : "text-gray-900";
 
-  const textMuted = isDarkMode
-    ? "text-gray-400"
-    : "text-gray-600";
+  const textMuted = isDarkMode ? "text-gray-400" : "text-gray-600";
 
-  const textGray = isDarkMode
-    ? "text-gray-300"
-    : "text-gray-700";
+  const textGray = isDarkMode ? "text-gray-300" : "text-gray-700";
 
-  const mobileMenuBg = isDarkMode
-    ? "bg-[#0a0e27]/98"
-    : "bg-white/98";
+  const mobileMenuBg = isDarkMode ? "bg-[#0a0e27]/98" : "bg-white/98";
 
-  const dropdownBg = isDarkMode
-    ? "bg-[#0a0e27]/95"
-    : "bg-white/95";
+  const dropdownBg = isDarkMode ? "bg-[#0a0e27]/95" : "bg-white/95";
 
-  const borderColor = isDarkMode
-    ? "border-white/5"
-    : "border-gray-100";
+  const borderColor = isDarkMode ? "border-white/5" : "border-gray-100";
 
-  const activeText = isDarkMode
-    ? "text-[#d4e157]"
-    : "text-emerald-600";
+  const activeText = isDarkMode ? "text-[#d4e157]" : "text-emerald-600";
 
   const hoverText = isDarkMode
     ? "group-hover:text-[#d4e157]"
@@ -338,19 +295,14 @@ const Navbar = () => {
 
       <div
         className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent ${
-          isDarkMode
-            ? "via-[#d4e157]"
-            : "via-emerald-500"
+          isDarkMode ? "via-[#d4e157]" : "via-emerald-500"
         } to-transparent transition-opacity duration-500 ${
-          mobileMenuOpen
-            ? "opacity-100"
-            : "opacity-80"
+          mobileMenuOpen ? "opacity-100" : "opacity-80"
         }`}
       />
 
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 xl:px-10">
         <div className="flex items-center justify-between h-16 sm:h-20">
-
           {/* =================================================
               LOGO
           ================================================= */}
@@ -401,17 +353,13 @@ const Navbar = () => {
 
           <div
             className={`hidden lg:flex items-center justify-between ${
-              lang === "de" ||
-              lang === "fr" ||
-              lang === "es"
+              lang === "de" || lang === "fr" || lang === "es"
                 ? "gap-1 xl:gap-2"
                 : "gap-0.5 xl:gap-1"
             } ml-auto grow min-w-0`}
           >
             {navItems.map((item, index) => {
-              const active =
-                isActive(item.link) ||
-                isDropdownActive(item);
+              const active = isActive(item.link) || isDropdownActive(item);
 
               return (
                 <div
@@ -433,7 +381,6 @@ const Navbar = () => {
 
                   {item.hasDropdown ? (
                     <div className="flex items-center">
-
                       {/* -----------------------------------------
                           MAIN LINK
                           Digital Services -> /digitalservices
@@ -443,9 +390,7 @@ const Navbar = () => {
                         <Link
                           to={item.link}
                           className={`relative px-2 lg:px-3 xl:px-4 py-2 text-[11px] lg:text-xs xl:text-sm font-bold uppercase tracking-wider rounded-lg overflow-hidden group flex items-center justify-center whitespace-nowrap transition-colors duration-300 ${
-                            active
-                              ? activeText
-                              : textColor
+                            active ? activeText : textColor
                           } ${hoverText}`}
                         >
                           {active && (
@@ -461,8 +406,7 @@ const Navbar = () => {
                                 : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100"
                             }`}
                             style={{
-                              transformOrigin:
-                                "center",
+                              transformOrigin: "center",
                             }}
                           />
 
@@ -489,15 +433,11 @@ const Navbar = () => {
                           type="button"
                           onClick={() =>
                             setActiveDropdown(
-                              activeDropdown === index
-                                ? null
-                                : index
+                              activeDropdown === index ? null : index,
                             )
                           }
                           className={`relative px-2 lg:px-3 xl:px-4 py-2 text-[11px] lg:text-xs xl:text-sm font-bold uppercase tracking-wider rounded-lg overflow-hidden group flex items-center justify-center whitespace-nowrap transition-colors duration-300 ${
-                            active
-                              ? activeText
-                              : textColor
+                            active ? activeText : textColor
                           } ${hoverText}`}
                         >
                           {active && (
@@ -538,31 +478,23 @@ const Navbar = () => {
                         type="button"
                         aria-label={`Open ${item.name} menu`}
                         aria-haspopup="true"
-                        aria-expanded={
-                          activeDropdown === index
-                        }
+                        aria-expanded={activeDropdown === index}
                         onClick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
 
                           setActiveDropdown(
-                            activeDropdown === index
-                              ? null
-                              : index
+                            activeDropdown === index ? null : index,
                           );
                         }}
                         className={`flex items-center justify-center w-5 h-8 -ml-1 rounded-md transition-colors ${
-                          active
-                            ? activeText
-                            : textColor
+                          active ? activeText : textColor
                         } hover:bg-gradient-to-r ${hoverBg}`}
                       >
                         <FaChevronDown
                           size={9}
                           className={`transition-transform duration-300 ${
-                            activeDropdown === index
-                              ? "rotate-180"
-                              : ""
+                            activeDropdown === index ? "rotate-180" : ""
                           }`}
                         />
                       </button>
@@ -575,9 +507,7 @@ const Navbar = () => {
                     <Link
                       to={item.link}
                       className={`relative px-2 lg:px-3 xl:px-4 py-2 text-[11px] lg:text-xs xl:text-sm font-bold uppercase tracking-wider rounded-lg overflow-hidden group flex items-center justify-center whitespace-nowrap transition-colors duration-300 ${
-                        active
-                          ? activeText
-                          : textColor
+                        active ? activeText : textColor
                       } ${hoverText}`}
                     >
                       {active && (
@@ -610,373 +540,250 @@ const Navbar = () => {
                   )}
 
                   {/* =================================================
-                      DESKTOP DROPDOWN
-                  ================================================= */}
-
+    DESKTOP DROPDOWN
+================================================= */}
                   <AnimatePresence>
-                    {activeDropdown === index &&
-                      item.hasDropdown && (
-                        <motion.div
-                          initial={{
-                            opacity: 0,
-                            y: -8,
-                            scale: 0.95,
-                          }}
-                          animate={{
-                            opacity: 1,
-                            y: 0,
-                            scale: 1,
-                          }}
-                          exit={{
-                            opacity: 0,
-                            y: -8,
-                            scale: 0.95,
-                          }}
-                          transition={{
-                            duration: 0.2,
-                            ease: "easeOut",
-                          }}
-                          className={`absolute top-full left-1/2 -translate-x-1/2 mt-3 ${dropdownBg} backdrop-blur-xl border ${
-                            isDarkMode
-                              ? "border-[#d4e157]/20"
-                              : "border-gray-200"
-                          } rounded-xl sm:rounded-2xl shadow-2xl ${
-                            isDarkMode
-                              ? "shadow-black/50"
-                              : "shadow-gray-200/50"
-                          } min-w-[220px] sm:min-w-[260px] py-2 z-50`}
-                          onMouseEnter={() =>
-                            setActiveDropdown(index)
-                          }
-                          onMouseLeave={() => {
-                            setActiveDropdown(null);
-                            setActiveSubmenu(null);
-                          }}
-                        >
-                          {/* Top line */}
-                          <div
-                            className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${gradientLine}`}
-                          />
+                    {activeDropdown === index && item.hasDropdown && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        style={
+                          item.name === "Digital Services"
+                            ? { translate: "-50% 0" }
+                            : undefined
+                        }
+                        className={`${
+                          item.name === "Digital Services"
+                            ? "fixed top-[112px] left-1/2 w-[min(1480px,calc(100vw-48px))]"
+                            : "absolute top-full left-1/2 -translate-x-1/2 mt-3 min-w-[260px]"
+                        } z-50 ${dropdownBg} backdrop-blur-xl border ${
+                          isDarkMode ? "border-[#d4e157]/20" : "border-gray-200"
+                        } rounded-2xl shadow-2xl ${
+                          isDarkMode ? "shadow-black/50" : "shadow-gray-200/60"
+                        } overflow-hidden`}
+                        onMouseEnter={() => setActiveDropdown(index)}
+                        onMouseLeave={() => setActiveDropdown(null)}
+                      >
+                        <div
+                          className={`h-0.5 bg-gradient-to-r ${gradientLine}`}
+                        />
 
-                          {/* Glow */}
-                          <div
-                            className={`absolute -top-20 -right-20 w-40 h-40 rounded-full blur-3xl pointer-events-none ${
-                              isDarkMode
-                                ? "bg-emerald-500/5"
-                                : "bg-emerald-500/10"
-                            }`}
-                          />
-
-                          {item.items?.map(
-                            (subItem, subIndex) => {
-                              const subActive =
-                                location.pathname ===
-                                  subItem.link ||
-                                (subItem.hasSubmenu &&
-                                  subItem.submenu?.some(
-                                    (nested) =>
-                                      location.pathname ===
-                                      nested.link
-                                  ));
-
-                              return (
-                                <div
-                                  key={subIndex}
-                                  className="relative"
-                                  onMouseEnter={() => {
-                                    if (
-                                      subItem.hasSubmenu
-                                    ) {
-                                      setActiveSubmenu(
-                                        subIndex
-                                      );
+                        {item.name === "Digital Services" ? (
+                          <div className="grid grid-cols-3 gap-0 px-5 py-6">
+                            {[
+                              {
+                                title: "Marketing Services",
+                                Icon: FaBullhorn,
+                                items: [
+                                  {
+                                    name: "Email Marketing",
+                                    link: "/services/email",
+                                    Icon: FaEnvelope,
+                                  },
+                                  {
+                                    name: "Lead Generation",
+                                    link: "/services/lead",
+                                    Icon: FaUsers,
+                                  },
+                                  {
+                                    name: "Content Marketing",
+                                    link: "/services/content",
+                                    Icon: FaFileAlt,
+                                  },
+                                  {
+                                    name: "Affiliate Marketing",
+                                    link: "/services/affiliate",
+                                    Icon: FaLink,
+                                  },
+                                ],
+                              },
+                              {
+                                title: "Web & Social Services",
+                                Icon: FaLayerGroup,
+                                items: [
+                                  {
+                                    name: "HTML & WEB App",
+                                    link: "/services/html",
+                                    Icon: FaCode,
+                                  },
+                                  {
+                                    name: "Social Media Marketing",
+                                    link: "/services/social",
+                                    Icon: FaShareAlt,
+                                  },
+                                  {
+                                    name: "Web Design & Development",
+                                    link: "/services/web",
+                                    Icon: FaDesktop,
+                                  },
+                                  {
+                                    name: "SEO Marketing",
+                                    link: "/services/seo",
+                                    Icon: FaSearch,
+                                  },
+                                ],
+                              },
+                              {
+                                title: "Business Growth Services",
+                                Icon: FaThLarge,
+                                items: [
+                                  {
+                                    name: "E-Commerce Marketing",
+                                    link: "/services/ecommerce",
+                                    Icon: FaShoppingCart,
+                                  },
+                                  {
+                                    name: "CRM & Graphic Designing",
+                                    link: "/services/crm",
+                                    Icon: FaPalette,
+                                  },
+                                  {
+                                    name: "Data Analytics & Research",
+                                    link: "/services/analytics",
+                                    Icon: FaChartBar,
+                                  },
+                                  {
+                                    name: "Mobile Marketing",
+                                    link: "/services/mobile",
+                                    Icon: FaMobileAlt,
+                                  },
+                                ],
+                              },
+                            ].map((group, groupIndex) => (
+                              <div
+                                key={group.title}
+                                className={`min-w-0 px-5 ${
+                                  groupIndex > 0
+                                    ? isDarkMode
+                                      ? "border-l border-white/10"
+                                      : "border-l border-gray-200"
+                                    : ""
+                                }`}
+                              >
+                                <div className="flex items-center gap-3 pb-4 mb-3 border-b-2 border-emerald-500">
+                                  <group.Icon
+                                    className={
+                                      isDarkMode
+                                        ? "text-[#d4e157]"
+                                        : "text-emerald-500"
                                     }
-                                  }}
-                                  onMouseLeave={() =>
-                                    setActiveSubmenu(
-                                      null
-                                    )
-                                  }
-                                >
-                                  {/* =================================================
-                                      SUBMENU ITEM WITH NESTED MENU
-                                  ================================================= */}
-
-                                  {subItem.hasSubmenu ? (
-                                    <button
-                                      type="button"
-                                      className={`w-full flex items-center justify-between px-4 sm:px-5 py-3 text-sm font-semibold transition-all duration-200 group/item relative overflow-hidden ${
-                                        subActive
-                                          ? isDarkMode
-                                            ? "text-[#d4e157] bg-gradient-to-r from-[#d4e157]/10 to-[#06b6d4]/10"
-                                            : "text-emerald-600 bg-gradient-to-r from-emerald-50 to-cyan-50"
-                                          : textGray
-                                      } ${
-                                        isDarkMode
-                                          ? "hover:text-white"
-                                          : "hover:text-gray-900"
-                                      }`}
-                                      onClick={() =>
-                                        setActiveSubmenu(
-                                          activeSubmenu ===
-                                            subIndex
-                                            ? null
-                                            : subIndex
-                                        )
-                                      }
-                                    >
-                                      <span
-                                        className={`absolute inset-0 bg-gradient-to-r ${hoverBg} scale-x-0 group-hover/item:scale-x-100 transition-transform duration-300 origin-left`}
-                                      />
-
-                                      <span
-                                        className={`absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b ${gradientLine} transition-transform duration-300 ${
-                                          subActive
-                                            ? "scale-y-100"
-                                            : "scale-y-0 group-hover/item:scale-y-100"
-                                        }`}
-                                      />
-
-                                      <span className="relative z-10 flex items-center gap-2">
-                                        <span>
-                                          {tt(
-                                            subItem.name
-                                          )}
-                                        </span>
-                                      </span>
-
-                                      <FaChevronRight
-                                        size={12}
-                                        className={`relative z-10 ${
-                                          isDarkMode
-                                            ? "text-[#d4e157]"
-                                            : "text-emerald-600"
-                                        } group-hover/item:translate-x-1 transition-transform`}
-                                      />
-                                    </button>
-                                  ) : isExternal(
-                                      subItem.link
-                                    ) ? (
-                                    /* =================================================
-                                       EXTERNAL LINK
-                                    ================================================= */
-
-                                    <a
-                                      href={subItem.link}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className={`flex items-center justify-between px-4 sm:px-5 py-3 text-sm font-semibold transition-all duration-200 group/item relative overflow-hidden ${
-                                        subActive
-                                          ? isDarkMode
-                                            ? "text-[#d4e157] bg-gradient-to-r from-[#d4e157]/10 to-[#06b6d4]/10"
-                                            : "text-emerald-600 bg-gradient-to-r from-emerald-50 to-cyan-50"
-                                          : textGray
-                                      } ${
-                                        isDarkMode
-                                          ? "hover:text-white"
-                                          : "hover:text-gray-900"
-                                      }`}
-                                    >
-                                      <span
-                                        className={`absolute inset-0 bg-gradient-to-r ${hoverBg} scale-x-0 group-hover/item:scale-x-100 transition-transform duration-300 origin-left`}
-                                      />
-
-                                      <span
-                                        className={`absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b ${gradientLine} transition-transform duration-300 ${
-                                          subActive
-                                            ? "scale-y-100"
-                                            : "scale-y-0 group-hover/item:scale-y-100"
-                                        }`}
-                                      />
-
-                                      <span className="relative z-10 flex items-center gap-2">
-                                        <span>
-                                          {tt(
-                                            subItem.name
-                                          )}
-                                        </span>
-                                      </span>
-                                    </a>
-                                  ) : (
-                                    /* =================================================
-                                       INTERNAL LINK
-                                    ================================================= */
-
-                                    <Link
-                                      to={subItem.link}
-                                      className={`flex items-center justify-between px-4 sm:px-5 py-3 text-sm font-semibold transition-all duration-200 group/item relative overflow-hidden ${
-                                        subActive
-                                          ? isDarkMode
-                                            ? "text-[#d4e157] bg-gradient-to-r from-[#d4e157]/10 to-[#06b6d4]/10"
-                                            : "text-emerald-600 bg-gradient-to-r from-emerald-50 to-cyan-50"
-                                          : textGray
-                                      } ${
-                                        isDarkMode
-                                          ? "hover:text-white"
-                                          : "hover:text-gray-900"
-                                      }`}
-                                    >
-                                      <span
-                                        className={`absolute inset-0 bg-gradient-to-r ${hoverBg} scale-x-0 group-hover/item:scale-x-100 transition-transform duration-300 origin-left`}
-                                      />
-
-                                      <span
-                                        className={`absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b ${gradientLine} transition-transform duration-300 ${
-                                          subActive
-                                            ? "scale-y-100"
-                                            : "scale-y-0 group-hover/item:scale-y-100"
-                                        }`}
-                                      />
-
-                                      <span className="relative z-10 flex items-center gap-2">
-                                        <span>
-                                          {tt(
-                                            subItem.name
-                                          )}
-                                        </span>
-                                      </span>
-                                    </Link>
-                                  )}
-
-                                  {/* =================================================
-                                      NESTED MORE SUBMENU
-                                  ================================================= */}
-
-                                  <AnimatePresence>
-                                    {subItem.hasSubmenu &&
-                                      activeSubmenu ===
-                                        subIndex && (
-                                        <motion.div
-                                          initial={{
-                                            opacity: 0,
-                                            x: -10,
-                                            scale: 0.95,
-                                          }}
-                                          animate={{
-                                            opacity: 1,
-                                            x: 0,
-                                            scale: 1,
-                                          }}
-                                          exit={{
-                                            opacity: 0,
-                                            x: -10,
-                                            scale: 0.95,
-                                          }}
-                                          transition={{
-                                            duration: 0.2,
-                                            ease: "easeOut",
-                                          }}
-                                          className={`absolute left-full top-0 ml-1 sm:ml-2 ${dropdownBg} backdrop-blur-xl border ${
-                                            isDarkMode
-                                              ? "border-[#06b6d4]/20"
-                                              : "border-gray-200"
-                                          } rounded-xl sm:rounded-2xl shadow-2xl ${
-                                            isDarkMode
-                                              ? "shadow-black/50"
-                                              : "shadow-gray-200/50"
-                                          } min-w-[220px] sm:min-w-[260px] py-2 z-50`}
-                                          onMouseEnter={() =>
-                                            setActiveSubmenu(
-                                              subIndex
-                                            )
-                                          }
-                                          onMouseLeave={() =>
-                                            setActiveSubmenu(
-                                              null
-                                            )
-                                          }
-                                        >
-                                          <div
-                                            className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${
-                                              isDarkMode
-                                                ? "from-[#06b6d4] to-[#d4e157]"
-                                                : "from-cyan-600 to-emerald-500"
-                                            }`}
-                                          />
-
-                                          <div
-                                            className={`absolute -top-20 -left-20 w-40 h-40 rounded-full blur-3xl pointer-events-none ${
-                                              isDarkMode
-                                                ? "bg-[#06b6d4]/5"
-                                                : "bg-cyan-500/10"
-                                            }`}
-                                          />
-
-                                          {subItem.submenu?.map(
-                                            (
-                                              nestedItem,
-                                              nestedIndex
-                                            ) => {
-                                              const nestedActive =
-                                                location.pathname ===
-                                                nestedItem.link;
-
-                                              return (
-                                                <Link
-                                                  key={
-                                                    nestedIndex
-                                                  }
-                                                  to={
-                                                    nestedItem.link
-                                                  }
-                                                  className={`flex items-center px-4 sm:px-5 py-3 text-sm font-semibold transition-all duration-200 group/nested relative overflow-hidden ${
-                                                    nestedActive
-                                                      ? isDarkMode
-                                                        ? "text-[#d4e157] bg-gradient-to-r from-[#d4e157]/10 to-[#06b6d4]/10"
-                                                        : "text-emerald-600 bg-gradient-to-r from-emerald-50 to-cyan-50"
-                                                      : textGray
-                                                  } ${
-                                                    isDarkMode
-                                                      ? "hover:text-white"
-                                                      : "hover:text-gray-900"
-                                                  }`}
-                                                >
-                                                  <span
-                                                    className={`absolute inset-0 bg-gradient-to-r ${
-                                                      isDarkMode
-                                                        ? "from-[#06b6d4]/10 to-[#d4e157]/10"
-                                                        : "from-cyan-50/50 to-emerald-50/50"
-                                                    } scale-x-0 group-hover/nested:scale-x-100 transition-transform duration-300 origin-left`}
-                                                  />
-
-                                                  <span
-                                                    className={`absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b ${
-                                                      isDarkMode
-                                                        ? "from-[#06b6d4] to-[#d4e157]"
-                                                        : "from-cyan-600 to-emerald-500"
-                                                    } transition-transform duration-300 ${
-                                                      nestedActive
-                                                        ? "scale-y-100"
-                                                        : "scale-y-0 group-hover/nested:scale-y-100"
-                                                    }`}
-                                                  />
-
-                                                  <span className="relative z-10">
-                                                    {tt(
-                                                      nestedItem.name
-                                                    )}
-                                                  </span>
-                                                </Link>
-                                              );
-                                            }
-                                          )}
-                                        </motion.div>
-                                      )}
-                                  </AnimatePresence>
-
-                                  {subIndex <
-                                    item.items.length -
-                                      1 && (
-                                    <div
-                                      className={`border-t ${borderColor} mx-4`}
-                                    />
-                                  )}
+                                    size={23}
+                                  />
+                                  <h3
+                                    className={`font-bold text-base xl:text-lg whitespace-nowrap ${textColor}`}
+                                  >
+                                    {group.title}
+                                  </h3>
                                 </div>
+
+                                <div>
+                                  {group.items.map((service) => {
+                                    const ServiceIcon = service.Icon;
+                                    const serviceActive =
+                                      location.pathname === service.link;
+
+                                    return (
+                                      <Link
+                                        key={service.link}
+                                        to={service.link}
+                                        onClick={() => setActiveDropdown(null)}
+                                        className={`group/service flex items-center gap-3 py-3 border-b ${
+                                          isDarkMode
+                                            ? "border-white/10 hover:bg-white/5"
+                                            : "border-gray-200/80 hover:bg-emerald-50/70"
+                                        } transition-colors duration-200`}
+                                      >
+                                        <span
+                                          className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center ${
+                                            isDarkMode
+                                              ? "bg-[#d4e157]/10 text-[#d4e157]"
+                                              : "bg-emerald-50 text-emerald-600"
+                                          }`}
+                                        >
+                                          <ServiceIcon size={18} />
+                                        </span>
+
+                                        <span
+                                          className={`text-sm xl:text-base font-medium ${
+                                            serviceActive
+                                              ? activeText
+                                              : textGray
+                                          } ${
+                                            isDarkMode
+                                              ? "group-hover/service:text-[#d4e157]"
+                                              : "group-hover/service:text-emerald-600"
+                                          }`}
+                                        >
+                                          {tt(service.name)}
+                                        </span>
+                                      </Link>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          /* LOGIN DROPDOWN */
+                          <div className="py-2 px-3">
+                            {item.items?.map((subItem) => {
+                              const ItemIcon = subItem.Icon || FaLayerGroup;
+
+                              const itemContent = (
+                                <span
+                                  className={`group/login flex items-center gap-3 px-3 py-3 border-b transition-all duration-200 ${
+                                    isDarkMode
+                                      ? "border-white/10 hover:bg-white/5"
+                                      : "border-gray-200/80 hover:bg-emerald-50/70"
+                                  }`}
+                                >
+                                  <span
+                                    className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center ${
+                                      isDarkMode
+                                        ? "bg-[#d4e157]/10 text-[#d4e157]"
+                                        : "bg-emerald-50 text-emerald-600"
+                                    }`}
+                                  >
+                                    <ItemIcon size={18} />
+                                  </span>
+
+                                  <span
+                                    className={`text-sm font-semibold ${
+                                      isDarkMode
+                                        ? "text-gray-200 group-hover/login:text-[#d4e157]"
+                                        : "text-gray-700 group-hover/login:text-emerald-600"
+                                    }`}
+                                  >
+                                    {tt(subItem.name)}
+                                  </span>
+                                </span>
                               );
-                            }
-                          )}
-                        </motion.div>
-                      )}
+
+                              return isExternal(subItem.link) ? (
+                                <a
+                                  key={subItem.name}
+                                  href={subItem.link}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  {itemContent}
+                                </a>
+                              ) : (
+                                <Link
+                                  key={subItem.name}
+                                  to={subItem.link}
+                                  onClick={() => setActiveDropdown(null)}
+                                >
+                                  {itemContent}
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </motion.div>
+                    )}
                   </AnimatePresence>
                 </div>
               );
@@ -1080,12 +887,8 @@ const Navbar = () => {
             {/* Glow */}
             <motion.div
               animate={{
-                scale: mobileMenuOpen
-                  ? [1, 1.2, 1]
-                  : 1,
-                opacity: mobileMenuOpen
-                  ? [0.3, 0, 0.3]
-                  : 0,
+                scale: mobileMenuOpen ? [1, 1.2, 1] : 1,
+                opacity: mobileMenuOpen ? [0.3, 0, 0.3] : 0,
               }}
               transition={{
                 duration: 2,
@@ -1096,34 +899,23 @@ const Navbar = () => {
 
             {/* Hamburger */}
             <div className="relative w-5 h-5 sm:w-6 sm:h-6 flex flex-col items-center justify-center gap-1 sm:gap-1.5 z-10">
-
               <motion.span
                 animate={{
                   rotate: mobileMenuOpen ? 45 : 0,
-                  y: mobileMenuOpen
-                    ? 6
-                    : 0,
-                  width: mobileMenuOpen
-                    ? "24px"
-                    : "20px",
-                  backgroundColor:
-                    mobileMenuOpen
-                      ? "#d4e157"
-                      : isDarkMode
-                        ? "#ffffff"
-                        : "#0a0e27",
+                  y: mobileMenuOpen ? 6 : 0,
+                  width: mobileMenuOpen ? "24px" : "20px",
+                  backgroundColor: mobileMenuOpen
+                    ? "#d4e157"
+                    : isDarkMode
+                      ? "#ffffff"
+                      : "#0a0e27",
                   boxShadow: mobileMenuOpen
                     ? "0 0 12px rgba(212, 225, 87, 0.8)"
                     : "none",
                 }}
                 transition={{
                   duration: 0.4,
-                  ease: [
-                    0.68,
-                    -0.55,
-                    0.265,
-                    1.55,
-                  ],
+                  ease: [0.68, -0.55, 0.265, 1.55],
                 }}
                 className="block h-[2px] rounded-full"
               />
@@ -1132,12 +924,11 @@ const Navbar = () => {
                 animate={{
                   opacity: mobileMenuOpen ? 0 : 1,
                   scale: mobileMenuOpen ? 0 : 1,
-                  backgroundColor:
-                    mobileMenuOpen
-                      ? "#06b6d4"
-                      : isDarkMode
-                        ? "#ffffff"
-                        : "#0a0e27",
+                  backgroundColor: mobileMenuOpen
+                    ? "#06b6d4"
+                    : isDarkMode
+                      ? "#ffffff"
+                      : "#0a0e27",
                 }}
                 transition={{
                   duration: 0.2,
@@ -1148,30 +939,20 @@ const Navbar = () => {
               <motion.span
                 animate={{
                   rotate: mobileMenuOpen ? -45 : 0,
-                  y: mobileMenuOpen
-                    ? -6
-                    : 0,
-                  width: mobileMenuOpen
-                    ? "24px"
-                    : "20px",
-                  backgroundColor:
-                    mobileMenuOpen
-                      ? "#d4e157"
-                      : isDarkMode
-                        ? "#ffffff"
-                        : "#0a0e27",
+                  y: mobileMenuOpen ? -6 : 0,
+                  width: mobileMenuOpen ? "24px" : "20px",
+                  backgroundColor: mobileMenuOpen
+                    ? "#d4e157"
+                    : isDarkMode
+                      ? "#ffffff"
+                      : "#0a0e27",
                   boxShadow: mobileMenuOpen
                     ? "0 0 12px rgba(212, 225, 87, 0.8)"
                     : "none",
                 }}
                 transition={{
                   duration: 0.4,
-                  ease: [
-                    0.68,
-                    -0.55,
-                    0.265,
-                    1.55,
-                  ],
+                  ease: [0.68, -0.55, 0.265, 1.55],
                 }}
                 className="block h-[2px] rounded-full"
               />
@@ -1238,29 +1019,23 @@ const Navbar = () => {
             {/* Top line */}
             <div
               className={`h-1 bg-gradient-to-r from-transparent ${
-                isDarkMode
-                  ? "via-[#d4e157]"
-                  : "via-emerald-500"
+                isDarkMode ? "via-[#d4e157]" : "via-emerald-500"
               } to-transparent`}
             />
 
             <div className="max-h-[80vh] sm:max-h-[85vh] overflow-y-auto px-4 sm:px-5 py-4 sm:py-5 space-y-2">
-
               {navItems.map((item, index) => {
                 const mobileActive =
-                  isActive(item.link) ||
-                  isDropdownActive(item);
+                  isActive(item.link) || isDropdownActive(item);
 
                 return (
                   <div key={index}>
-
                     {/* =================================================
                         MOBILE DROPDOWN ITEM
                     ================================================= */}
 
                     {item.hasDropdown ? (
                       <div className="flex items-stretch">
-
                         {/* -----------------------------------------
                             MAIN MOBILE LINK
                             Digital Services -> /digitalservices
@@ -1286,9 +1061,7 @@ const Navbar = () => {
                               />
                             )}
 
-                            <span>
-                              {tt(item.name)}
-                            </span>
+                            <span>{tt(item.name)}</span>
                           </Link>
                         ) : (
                           <div
@@ -1308,9 +1081,7 @@ const Navbar = () => {
                               />
                             )}
 
-                            <span>
-                              {tt(item.name)}
-                            </span>
+                            <span>{tt(item.name)}</span>
                           </div>
                         )}
 
@@ -1321,16 +1092,10 @@ const Navbar = () => {
                         <button
                           type="button"
                           aria-label={`Toggle ${item.name} submenu`}
-                          aria-expanded={
-                            mobileActiveDropdown ===
-                            index
-                          }
+                          aria-expanded={mobileActiveDropdown === index}
                           onClick={() =>
                             setMobileActiveDropdown(
-                              mobileActiveDropdown ===
-                                index
-                                ? null
-                                : index
+                              mobileActiveDropdown === index ? null : index,
                             )
                           }
                           className={`w-12 sm:w-14 flex items-center justify-center rounded-r-lg sm:rounded-r-xl border transition-all duration-300 ${
@@ -1345,21 +1110,14 @@ const Navbar = () => {
                         >
                           <motion.div
                             animate={{
-                              rotate:
-                                mobileActiveDropdown ===
-                                index
-                                  ? 180
-                                  : 0,
+                              rotate: mobileActiveDropdown === index ? 180 : 0,
                             }}
                             transition={{
                               duration: 0.3,
                               ease: "easeInOut",
                             }}
                           >
-                            <FaChevronDown
-                              size={14}
-                              className={textMuted}
-                            />
+                            <FaChevronDown size={14} className={textMuted} />
                           </motion.div>
                         </button>
                       </div>
@@ -1396,266 +1154,405 @@ const Navbar = () => {
                     ================================================= */}
 
                     <AnimatePresence>
-                      {mobileActiveDropdown ===
-                        index &&
-                        item.hasDropdown && (
-                          <motion.div
-                            initial={{
-                              height: 0,
-                              opacity: 0,
-                            }}
-                            animate={{
-                              height: "auto",
-                              opacity: 1,
-                            }}
-                            exit={{
-                              height: 0,
-                              opacity: 0,
-                            }}
-                            transition={{
-                              duration: 0.35,
-                              ease: "easeInOut",
-                            }}
-                            className="overflow-hidden"
+                      {mobileActiveDropdown === index && item.hasDropdown && (
+                        <motion.div
+                          initial={{
+                            height: 0,
+                            opacity: 0,
+                          }}
+                          animate={{
+                            height: "auto",
+                            opacity: 1,
+                          }}
+                          exit={{
+                            height: 0,
+                            opacity: 0,
+                          }}
+                          transition={{
+                            duration: 0.35,
+                            ease: "easeInOut",
+                          }}
+                          className="overflow-hidden"
+                        >
+                          <div
+                            className={`ml-4 sm:ml-5 border-l-2 ${
+                              isDarkMode
+                                ? "border-[#d4e157]/40"
+                                : "border-emerald-500/40"
+                            } pl-4 sm:pl-5 space-y-1.5 pb-3 pt-2`}
                           >
-                            <div
-                              className={`ml-4 sm:ml-5 border-l-2 ${
-                                isDarkMode
-                                  ? "border-[#d4e157]/40"
-                                  : "border-emerald-500/40"
-                              } pl-4 sm:pl-5 space-y-1.5 pb-3 pt-2`}
-                            >
-                              {item.items?.map(
-                                (
-                                  subItem,
-                                  subIndex
-                                ) => {
-                                  const subMobileActive =
-                                    location.pathname ===
-                                      subItem.link ||
-                                    (subItem.hasSubmenu &&
-                                      subItem.submenu?.some(
-                                        (nested) =>
-                                          location.pathname ===
-                                          nested.link
-                                      ));
-
-                                  return (
+                            {item.name === "Digital Services" ? (
+                              <div className="space-y-4 py-2">
+                                {[
+                                  {
+                                    title: "Marketing Services",
+                                    Icon: FaBullhorn,
+                                    items: [
+                                      {
+                                        name: "Email Marketing",
+                                        link: "/services/email",
+                                        Icon: FaEnvelope,
+                                      },
+                                      {
+                                        name: "Lead Generation",
+                                        link: "/services/lead",
+                                        Icon: FaUsers,
+                                      },
+                                      {
+                                        name: "Content Marketing",
+                                        link: "/services/content",
+                                        Icon: FaFileAlt,
+                                      },
+                                      {
+                                        name: "Affiliate Marketing",
+                                        link: "/services/affiliate",
+                                        Icon: FaLink,
+                                      },
+                                    ],
+                                  },
+                                  {
+                                    title: "Web & Social Services",
+                                    Icon: FaLayerGroup,
+                                    items: [
+                                      {
+                                        name: "HTML & WEB App",
+                                        link: "/services/html",
+                                        Icon: FaCode,
+                                      },
+                                      {
+                                        name: "Social Media Marketing",
+                                        link: "/services/social",
+                                        Icon: FaShareAlt,
+                                      },
+                                      {
+                                        name: "Web Design & Development",
+                                        link: "/services/web",
+                                        Icon: FaDesktop,
+                                      },
+                                      {
+                                        name: "SEO Marketing",
+                                        link: "/services/seo",
+                                        Icon: FaSearch,
+                                      },
+                                    ],
+                                  },
+                                  {
+                                    title: "Business Growth Services",
+                                    Icon: FaThLarge,
+                                    items: [
+                                      {
+                                        name: "E-Commerce Marketing",
+                                        link: "/services/ecommerce",
+                                        Icon: FaShoppingCart,
+                                      },
+                                      {
+                                        name: "CRM & Graphic Designing",
+                                        link: "/services/crm",
+                                        Icon: FaPalette,
+                                      },
+                                      {
+                                        name: "Data Analytics & Research",
+                                        link: "/services/analytics",
+                                        Icon: FaChartBar,
+                                      },
+                                      {
+                                        name: "Mobile Marketing",
+                                        link: "/services/mobile",
+                                        Icon: FaMobileAlt,
+                                      },
+                                    ],
+                                  },
+                                ].map((group) => (
+                                  <section
+                                    key={group.title}
+                                    className="min-w-0"
+                                  >
                                     <div
-                                      key={subIndex}
+                                      className={`flex items-center gap-2.5 pb-2.5 mb-1 border-b-2 ${
+                                        isDarkMode
+                                          ? "border-[#d4e157]/70"
+                                          : "border-emerald-500"
+                                      }`}
                                     >
+                                      <group.Icon
+                                        size={18}
+                                        className={
+                                          isDarkMode
+                                            ? "text-[#d4e157]"
+                                            : "text-emerald-500"
+                                        }
+                                      />
+                                      <h3
+                                        className={`text-sm sm:text-base font-bold ${textColor}`}
+                                      >
+                                        {group.title}
+                                      </h3>
+                                    </div>
 
-                                      {/* -----------------------------------------
+                                    <div>
+                                      {group.items.map((service) => {
+                                        const ServiceIcon = service.Icon;
+                                        const serviceActive =
+                                          location.pathname === service.link;
+
+                                        return (
+                                          <Link
+                                            key={service.link}
+                                            to={service.link}
+                                            onClick={closeMobileMenu}
+                                            className={`flex items-center gap-3 min-h-[48px] py-2.5 px-2 border-b transition-colors duration-200 ${
+                                              isDarkMode
+                                                ? "border-white/10 hover:bg-white/5"
+                                                : "border-gray-200/80 hover:bg-emerald-50/70"
+                                            }`}
+                                          >
+                                            <span
+                                              className={`w-8 h-8 shrink-0 rounded-lg flex items-center justify-center ${
+                                                isDarkMode
+                                                  ? "bg-[#d4e157]/10 text-[#d4e157]"
+                                                  : "bg-emerald-50 text-emerald-600"
+                                              }`}
+                                            >
+                                              <ServiceIcon size={15} />
+                                            </span>
+                                            <span
+                                              className={`text-sm font-medium ${
+                                                serviceActive
+                                                  ? activeText
+                                                  : textGray
+                                              } ${
+                                                isDarkMode
+                                                  ? "group-hover:text-[#d4e157]"
+                                                  : "group-hover:text-emerald-600"
+                                              }`}
+                                            >
+                                              {tt(service.name)}
+                                            </span>
+                                          </Link>
+                                        );
+                                      })}
+                                    </div>
+                                  </section>
+                                ))}
+                              </div>
+                            ) : (
+                              item.items?.map((subItem, subIndex) => {
+                                const subMobileActive =
+                                  location.pathname === subItem.link ||
+                                  (subItem.hasSubmenu &&
+                                    subItem.submenu?.some(
+                                      (nested) =>
+                                        location.pathname === nested.link,
+                                    ));
+
+                                return (
+                                  <div key={subIndex}>
+                                    {/* -----------------------------------------
                                           MOBILE MORE SUBMENU
                                       ----------------------------------------- */}
 
-                                      {subItem.hasSubmenu ? (
-                                        <button
-                                          type="button"
-                                          className={`flex items-center justify-between py-2.5 sm:py-3 px-3 sm:px-4 text-sm sm:text-base rounded-md sm:rounded-lg transition-all duration-200 w-full ${
-                                            subMobileActive
-                                              ? isDarkMode
-                                                ? "text-[#d4e157] bg-gradient-to-r from-[#d4e157]/10 to-[#06b6d4]/10"
-                                                : "text-emerald-600 bg-gradient-to-r from-emerald-50 to-cyan-50"
-                                              : isDarkMode
-                                                ? "text-gray-200 hover:text-[#d4e157] hover:bg-[#d4e157]/5"
-                                                : "text-gray-700 hover:text-emerald-600 hover:bg-emerald-50"
-                                          }`}
-                                          onClick={() =>
-                                            setMobileActiveSubmenu(
-                                              mobileActiveSubmenu ===
-                                                subIndex
-                                                ? null
-                                                : subIndex
-                                            )
-                                          }
-                                        >
-                                          <span>
-                                            {tt(
-                                              subItem.name
-                                            )}
-                                          </span>
+                                    {subItem.hasSubmenu ? (
+                                      <button
+                                        type="button"
+                                        className={`flex items-center justify-between py-2.5 sm:py-3 px-3 sm:px-4 text-sm sm:text-base rounded-md sm:rounded-lg transition-all duration-200 w-full ${
+                                          subMobileActive
+                                            ? isDarkMode
+                                              ? "text-[#d4e157] bg-gradient-to-r from-[#d4e157]/10 to-[#06b6d4]/10"
+                                              : "text-emerald-600 bg-gradient-to-r from-emerald-50 to-cyan-50"
+                                            : isDarkMode
+                                              ? "text-gray-200 hover:text-[#d4e157] hover:bg-[#d4e157]/5"
+                                              : "text-gray-700 hover:text-emerald-600 hover:bg-emerald-50"
+                                        }`}
+                                        onClick={() =>
+                                          setMobileActiveSubmenu(
+                                            mobileActiveSubmenu === subIndex
+                                              ? null
+                                              : subIndex,
+                                          )
+                                        }
+                                      >
+                                        <span>{tt(subItem.name)}</span>
 
-                                          <motion.div
-                                            animate={{
-                                              rotate:
-                                                mobileActiveSubmenu ===
-                                                subIndex
-                                                  ? 180
-                                                  : 0,
-                                            }}
-                                            transition={{
-                                              duration: 0.3,
-                                              ease: "easeInOut",
-                                            }}
-                                          >
-                                            <FaChevronDown
-                                              size={14}
-                                              className={
-                                                isDarkMode
-                                                  ? "text-[#d4e157]"
-                                                  : "text-emerald-600"
-                                              }
-                                            />
-                                          </motion.div>
-                                        </button>
-                                      ) : isExternal(
-                                          subItem.link
-                                        ) ? (
-                                        /* -----------------------------------------
+                                        <motion.div
+                                          animate={{
+                                            rotate:
+                                              mobileActiveSubmenu === subIndex
+                                                ? 180
+                                                : 0,
+                                          }}
+                                          transition={{
+                                            duration: 0.3,
+                                            ease: "easeInOut",
+                                          }}
+                                        >
+                                          <FaChevronDown
+                                            size={14}
+                                            className={
+                                              isDarkMode
+                                                ? "text-[#d4e157]"
+                                                : "text-emerald-600"
+                                            }
+                                          />
+                                        </motion.div>
+                                      </button>
+                                    ) : isExternal(subItem.link) ? (
+                                      /* -----------------------------------------
                                            MOBILE EXTERNAL LINK
                                         ----------------------------------------- */
 
-                                        <a
-                                          href={
-                                            subItem.link
-                                          }
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className={`flex items-center py-2.5 sm:py-3 px-3 sm:px-4 text-sm sm:text-base rounded-md sm:rounded-lg transition-all duration-200 ${
-                                            subMobileActive
-                                              ? isDarkMode
-                                                ? "text-[#d4e157] bg-gradient-to-r from-[#d4e157]/10 to-[#06b6d4]/10 font-bold"
-                                                : "text-emerald-600 bg-gradient-to-r from-emerald-50 to-cyan-50 font-bold"
-                                              : isDarkMode
-                                                ? "text-gray-200 hover:text-[#d4e157] hover:bg-[#d4e157]/5"
-                                                : "text-gray-700 hover:text-emerald-600 hover:bg-emerald-50"
+                                      <a
+                                        href={subItem.link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={`flex items-center gap-3 py-3 px-3 border-b transition-all duration-200 ${
+                                          isDarkMode
+                                            ? "border-white/10 hover:bg-white/5"
+                                            : "border-gray-200/80 hover:bg-emerald-50/70"
+                                        }`}
+                                      >
+                                        <span
+                                          className={`w-9 h-9 shrink-0 rounded-xl flex items-center justify-center ${
+                                            isDarkMode
+                                              ? "bg-[#d4e157]/10 text-[#d4e157]"
+                                              : "bg-emerald-50 text-emerald-600"
                                           }`}
                                         >
-                                          {subMobileActive && (
-                                            <span
-                                              className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${gradientLine} mr-2`}
-                                            />
+                                          {React.createElement(
+                                            subItem.Icon || FaLayerGroup,
+                                            { size: 17 }
                                           )}
+                                        </span>
 
-                                          {tt(
-                                            subItem.name
-                                          )}
-                                        </a>
-                                      ) : (
-                                        /* -----------------------------------------
+                                        <span
+                                          className={`text-sm font-semibold ${
+                                            subMobileActive
+                                              ? activeText
+                                              : isDarkMode
+                                                ? "text-gray-200"
+                                                : "text-gray-700"
+                                          }`}
+                                        >
+                                          {tt(subItem.name)}
+                                        </span>
+                                      </a>
+                                    ) : (
+                                      /* -----------------------------------------
                                            MOBILE INTERNAL LINK
                                         ----------------------------------------- */
 
-                                        <Link
-                                          to={
-                                            subItem.link
-                                          }
-                                          className={`flex items-center py-2.5 sm:py-3 px-3 sm:px-4 text-sm sm:text-base rounded-md sm:rounded-lg transition-all duration-200 ${
-                                            subMobileActive
-                                              ? isDarkMode
-                                                ? "text-[#d4e157] bg-gradient-to-r from-[#d4e157]/10 to-[#06b6d4]/10 font-bold"
-                                                : "text-emerald-600 bg-gradient-to-r from-emerald-50 to-cyan-50 font-bold"
-                                              : isDarkMode
-                                                ? "text-gray-200 hover:text-[#d4e157] hover:bg-[#d4e157]/5"
-                                                : "text-gray-700 hover:text-emerald-600 hover:bg-emerald-50"
+                                      <Link
+                                        to={subItem.link}
+                                        onClick={closeMobileMenu}
+                                        className={`flex items-center gap-3 py-3 px-3 border-b transition-all duration-200 ${
+                                          isDarkMode
+                                            ? "border-white/10 hover:bg-white/5"
+                                            : "border-gray-200/80 hover:bg-emerald-50/70"
+                                        }`}
+                                      >
+                                        <span
+                                          className={`w-9 h-9 shrink-0 rounded-xl flex items-center justify-center ${
+                                            isDarkMode
+                                              ? "bg-[#d4e157]/10 text-[#d4e157]"
+                                              : "bg-emerald-50 text-emerald-600"
                                           }`}
-                                          onClick={
-                                            closeMobileMenu
-                                          }
                                         >
-                                          {subMobileActive && (
-                                            <span
-                                              className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${gradientLine} mr-2`}
-                                            />
+                                          {React.createElement(
+                                            subItem.Icon || FaLayerGroup,
+                                            { size: 17 }
                                           )}
+                                        </span>
 
-                                          {tt(
-                                            subItem.name
-                                          )}
-                                        </Link>
-                                      )}
+                                        <span
+                                          className={`text-sm font-semibold ${
+                                            subMobileActive
+                                              ? activeText
+                                              : isDarkMode
+                                                ? "text-gray-200"
+                                                : "text-gray-700"
+                                          }`}
+                                        >
+                                          {tt(subItem.name)}
+                                        </span>
+                                      </Link>
+                                    )}
 
-                                      {/* =================================================
+                                    {/* =================================================
                                           MOBILE NESTED SUBMENU
                                       ================================================= */}
 
-                                      {subItem.hasSubmenu && (
-                                        <AnimatePresence>
-                                          {mobileActiveSubmenu ===
-                                            subIndex && (
-                                            <motion.div
-                                              initial={{
-                                                height: 0,
-                                                opacity: 0,
-                                              }}
-                                              animate={{
-                                                height:
-                                                  "auto",
-                                                opacity: 1,
-                                              }}
-                                              exit={{
-                                                height: 0,
-                                                opacity: 0,
-                                              }}
-                                              transition={{
-                                                duration: 0.35,
-                                                ease: "easeInOut",
-                                              }}
-                                              className="overflow-hidden"
+                                    {subItem.hasSubmenu && (
+                                      <AnimatePresence>
+                                        {mobileActiveSubmenu === subIndex && (
+                                          <motion.div
+                                            initial={{
+                                              height: 0,
+                                              opacity: 0,
+                                            }}
+                                            animate={{
+                                              height: "auto",
+                                              opacity: 1,
+                                            }}
+                                            exit={{
+                                              height: 0,
+                                              opacity: 0,
+                                            }}
+                                            transition={{
+                                              duration: 0.35,
+                                              ease: "easeInOut",
+                                            }}
+                                            className="overflow-hidden"
+                                          >
+                                            <div
+                                              className={`ml-4 sm:ml-5 border-l-2 ${
+                                                isDarkMode
+                                                  ? "border-[#06b6d4]/40"
+                                                  : "border-cyan-500/40"
+                                              } pl-4 sm:pl-5 space-y-1.5 py-2`}
                                             >
-                                              <div
-                                                className={`ml-4 sm:ml-5 border-l-2 ${
-                                                  isDarkMode
-                                                    ? "border-[#06b6d4]/40"
-                                                    : "border-cyan-500/40"
-                                                } pl-4 sm:pl-5 space-y-1.5 py-2`}
-                                              >
-                                                {subItem.submenu?.map(
-                                                  (
-                                                    nestedItem,
-                                                    nestedIndex
-                                                  ) => {
-                                                    const nestedMobileActive =
-                                                      location.pathname ===
-                                                      nestedItem.link;
+                                              {subItem.submenu?.map(
+                                                (nestedItem, nestedIndex) => {
+                                                  const nestedMobileActive =
+                                                    location.pathname ===
+                                                    nestedItem.link;
 
-                                                    return (
-                                                      <Link
-                                                        key={
-                                                          nestedIndex
-                                                        }
-                                                        to={
-                                                          nestedItem.link
-                                                        }
-                                                        className={`block py-2 sm:py-2.5 px-3 sm:px-4 text-sm sm:text-base rounded-md sm:rounded-lg transition-all duration-200 text-start ${
-                                                          nestedMobileActive
-                                                            ? isDarkMode
-                                                              ? "text-[#d4e157] bg-gradient-to-r from-[#d4e157]/10 to-[#06b6d4]/10 font-bold"
-                                                              : "text-emerald-600 bg-gradient-to-r from-emerald-50 to-cyan-50 font-bold"
-                                                            : isDarkMode
-                                                              ? "text-gray-300 hover:text-[#06b6d4] hover:bg-[#06b6d4]/5"
-                                                              : "text-gray-600 hover:text-cyan-600 hover:bg-cyan-50"
-                                                        }`}
-                                                        onClick={
-                                                          closeMobileMenu
-                                                        }
-                                                      >
-                                                        {nestedMobileActive && (
-                                                          <span
-                                                            className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${gradientLine} inline-block mr-2`}
-                                                          />
-                                                        )}
+                                                  return (
+                                                    <Link
+                                                      key={nestedIndex}
+                                                      to={nestedItem.link}
+                                                      className={`block py-2 sm:py-2.5 px-3 sm:px-4 text-sm sm:text-base rounded-md sm:rounded-lg transition-all duration-200 text-start ${
+                                                        nestedMobileActive
+                                                          ? isDarkMode
+                                                            ? "text-[#d4e157] bg-gradient-to-r from-[#d4e157]/10 to-[#06b6d4]/10 font-bold"
+                                                            : "text-emerald-600 bg-gradient-to-r from-emerald-50 to-cyan-50 font-bold"
+                                                          : isDarkMode
+                                                            ? "text-gray-300 hover:text-[#06b6d4] hover:bg-[#06b6d4]/5"
+                                                            : "text-gray-600 hover:text-cyan-600 hover:bg-cyan-50"
+                                                      }`}
+                                                      onClick={closeMobileMenu}
+                                                    >
+                                                      {nestedMobileActive && (
+                                                        <span
+                                                          className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${gradientLine} inline-block mr-2`}
+                                                        />
+                                                      )}
 
-                                                        {tt(
-                                                          nestedItem.name
-                                                        )}
-                                                      </Link>
-                                                    );
-                                                  }
-                                                )}
-                                              </div>
-                                            </motion.div>
-                                          )}
-                                        </AnimatePresence>
-                                      )}
-                                    </div>
-                                  );
-                                }
-                              )}
-                            </div>
-                          </motion.div>
-                        )}
+                                                      {tt(nestedItem.name)}
+                                                    </Link>
+                                                  );
+                                                },
+                                              )}
+                                            </div>
+                                          </motion.div>
+                                        )}
+                                      </AnimatePresence>
+                                    )}
+                                  </div>
+                                );
+                              })
+                            )}
+                          </div>
+                        </motion.div>
+                      )}
                     </AnimatePresence>
                   </div>
                 );

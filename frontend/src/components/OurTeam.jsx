@@ -41,6 +41,10 @@ const teamImages = {
     "https://res.cloudinary.com/wyixfdon/image/upload/f_auto,q_auto,c_fill,g_face,w_400,h_400/v1785935737/lasmi.8cb83a825976b21f0a92_mouxin.webp",
   poulami:
     "https://res.cloudinary.com/wyixfdon/image/upload/f_auto,q_auto,c_fill,g_face,w_400,h_400/v1785935650/poulami.030e2f3d65620f3f0edb_aivmku.webp",
+  shubhadeep:
+    "https://res.cloudinary.com/r6av8t7e/image/upload/v1796279815/c1bca32a-b40f-4196-911c-50c10a65cb98_emraib.jpg",
+  arghya:
+    "https://res.cloudinary.com/r6av8t7e/image/upload/v1796279847/imgo_dt75qh.jpg",
 };
 
 const OurTeam = () => {
@@ -80,8 +84,8 @@ const OurTeam = () => {
         twitter: "#",
         instagram: "#",
         linkedin: "#",
-        pinterest: "#",
-        youtube: "#",
+        // pinterest: "#",
+        // youtube: "#",
       },
       bio: "Leads the company's vision with a focus on innovation, strategic growth, and building lasting client partnerships through digital-first business solutions.",
       expertise: [
@@ -100,8 +104,8 @@ const OurTeam = () => {
         twitter: "#",
         instagram: "#",
         linkedin: "#",
-        pinterest: "#",
-        youtube: "#",
+        // pinterest: "#",
+        // youtube: "#",
       },
       bio: "Builds strong affiliate partnerships, manages publisher relationships, and drives campaign growth through strategic optimization and performance-focused management.",
       expertise: [
@@ -120,8 +124,8 @@ const OurTeam = () => {
         twitter: "#",
         instagram: "#",
         linkedin: "#",
-        pinterest: "#",
-        youtube: "#",
+        // pinterest: "#",
+        // youtube: "#",
       },
       bio: "Manages social media campaigns, creates engaging content, and drives audience growth through strategic marketing and performance-focused execution.",
       expertise: [
@@ -140,8 +144,8 @@ const OurTeam = () => {
         twitter: "#",
         instagram: "#",
         linkedin: "#",
-        pinterest: "#",
-        youtube: "#",
+        // pinterest: "#",
+        // youtube: "#",
       },
       bio: "Manages HR operations, streamlines internal processes, and fosters a productive workplace while ensuring efficient coordination across teams.",
       expertise: [
@@ -160,8 +164,8 @@ const OurTeam = () => {
         twitter: "#",
         instagram: "#",
         linkedin: "#",
-        pinterest: "#",
-        youtube: "#",
+        // pinterest: "#",
+        // youtube: "#",
       },
       bio: "Creates responsive, high-performance user interfaces using modern web technologies, delivering seamless experiences with clean, efficient, and maintainable code.",
       expertise: ["React", "Next.js", "Tailwind CSS", "API Integration"],
@@ -175,8 +179,8 @@ const OurTeam = () => {
         twitter: "#",
         instagram: "#",
         linkedin: "#",
-        pinterest: "#",
-        youtube: "#",
+        // pinterest: "#",
+        // youtube: "#",
       },
       bio: "Develops secure, scalable backend systems, builds robust APIs, and optimizes databases to ensure reliable performance across all applications.",
       expertise: [
@@ -196,8 +200,8 @@ const OurTeam = () => {
         twitter: "#",
         instagram: "#",
         linkedin: "#",
-        pinterest: "#",
-        youtube: "#",
+        // pinterest: "#",
+        // youtube: "#",
       },
       bio: "Manages client accounts, coordinates billing and reporting, and ensures smooth communication between clients and the team.",
       expertise: [
@@ -217,8 +221,8 @@ const OurTeam = () => {
         twitter: "#",
         instagram: "#",
         linkedin: "#",
-        pinterest: "#",
-        youtube: "#",
+        // pinterest: "#",
+        // youtube: "#",
       },
       bio: "Optimizes websites for search engines, researches keywords, and implements on-page and technical SEO strategies to grow organic traffic.",
       expertise: [
@@ -237,8 +241,8 @@ const OurTeam = () => {
         twitter: "#",
         instagram: "#",
         linkedin: "#",
-        pinterest: "#",
-        youtube: "#",
+        // pinterest: "#",
+        // youtube: "#",
       },
       bio: "Oversees campaign workflows, manages traffic distribution, and ensures projects are delivered on time with seamless coordination and operational efficiency.",
       expertise: [
@@ -257,8 +261,8 @@ const OurTeam = () => {
         twitter: "#",
         instagram: "#",
         linkedin: "#",
-        pinterest: "#",
-        youtube: "#",
+        // pinterest: "#",
+        // youtube: "#",
       },
       bio: "Manages key client accounts, builds lasting partnerships, and ensures every project is executed smoothly while driving business growth and client satisfaction.",
       expertise: [
@@ -277,8 +281,8 @@ const OurTeam = () => {
         twitter: "#",
         instagram: "#",
         linkedin: "#",
-        pinterest: "#",
-        youtube: "#",
+        // pinterest: "#",
+        // youtube: "#",
       },
       bio: "Focuses on client success by managing accounts, improving collaboration, and delivering tailored solutions that drive lasting business value.",
       expertise: [
@@ -297,8 +301,8 @@ const OurTeam = () => {
         twitter: "#",
         instagram: "#",
         linkedin: "#",
-        pinterest: "#",
-        youtube: "#",
+        // pinterest: "#",
+        // youtube: "#",
       },
       bio: "Builds strong client relationships, coordinates project execution, and ensures every solution aligns with business goals while delivering measurable results.",
       expertise: [
@@ -317,8 +321,8 @@ const OurTeam = () => {
         twitter: "#",
         instagram: "#",
         linkedin: "#",
-        pinterest: "#",
-        youtube: "#",
+        // pinterest: "#",
+        // youtube: "#",
       },
       bio: "Manages client relationships, coordinates project execution, and ensures every account is handled with efficiency, professionalism, and a strong focus on client success.",
       expertise: [
@@ -337,8 +341,8 @@ const OurTeam = () => {
         twitter: "#",
         instagram: "#",
         linkedin: "#",
-        pinterest: "#",
-        youtube: "#",
+        // pinterest: "#",
+        // youtube: "#",
       },
       bio: "Oversees client accounts, strengthens business relationships, and ensures projects are delivered efficiently while maintaining exceptional service and client satisfaction.",
       expertise: [
@@ -346,6 +350,48 @@ const OurTeam = () => {
         "Account Management",
         "Project Planning",
         "Stakeholder Communication",
+      ],
+    },
+    {
+      name: "Shubhadeep Dey",
+      role: "Client Relation Manager",
+      image: teamImages.shubhadeep,
+      social: {
+        facebook: "#",
+        twitter: "#",
+        instagram: "#",
+        linkedin: "#",
+        // pinterest: "#",
+        // youtube: "#",
+      },
+      bio: "Builds strong client relationships, understands business requirements, and coordinates with internal teams to ensure smooth communication, timely support, and a positive client experience.",
+      expertise: [
+        "Client Relationship Management",
+        "Client Communication",
+        "Requirement Coordination",
+        "Customer Support",
+        "Client Retention",
+      ],
+    },
+    {
+      name: "Arghya Ghosh",
+      role: "Account Manager",
+      image: teamImages.arghya,
+      social: {
+        facebook: "#",
+        twitter: "#",
+        instagram: "#",
+        linkedin: "#",
+        // pinterest: "#",
+        // youtube: "#",
+      },
+      bio: "Manages day-to-day client accounts, coordinates project requirements, and works closely with internal teams to maintain service quality, track deliverables, and support long-term client growth.",
+      expertise: [
+        "Account Management",
+        "Client Coordination",
+        "Project Tracking",
+        "Business Communication",
+        "Client Success",
       ],
     },
   ];
@@ -371,6 +417,7 @@ const OurTeam = () => {
     [teamMembers[8], teamMembers[9]],
     [teamMembers[10], teamMembers[11]],
     [teamMembers[12], teamMembers[13]],
+    [teamMembers[14], teamMembers[15]], 
   ];
 
   const visiblePairs = teamPairs.slice(0, visiblePairsCount);

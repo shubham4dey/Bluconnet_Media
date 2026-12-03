@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import { FaArrowLeft, FaCalendarAlt, FaClock } from "react-icons/fa";
 import { getPublishedNewsById, resolveUrl } from "../services/newsApi";
+import { sanitizeHtml } from "../services/sanitizeHtml";
 import { NEWS_ARTICLE_FALLBACK } from "../utils/newsImageFallback";
 
 const NewsDetails = () => {
@@ -98,16 +99,10 @@ const NewsDetails = () => {
               className={`space-y-6 text-lg leading-relaxed text-left ${
                 isDarkMode ? "text-gray-300" : "text-gray-700"
               }`}
-            >
-              {article.fullContent.split("\n").map(
-                (paragraph, idx) =>
-                  paragraph.trim() && (
-                    <p key={idx} className="text-left">
-                      {paragraph}
-                    </p>
-                  ),
-              )}
-            </div>
+              dangerouslySetInnerHTML={{
+                __html: sanitizeHtml(article.fullContent),
+              }}
+            />
 
             {/* Footer Info */}
             <div

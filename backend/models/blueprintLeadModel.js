@@ -44,12 +44,12 @@
   * as failed and NOT report success to the visitor.
   * @returns {Promise<{id: string}>} the database-generated id
   */
- async function insertBlueprintLead({ name, email, websiteUrl, phone, country }) {
+ async function insertBlueprintLead({ name, email, websiteUrl, phone, country, service }) {
    const sql = `INSERT INTO \`${TABLE}\`
-       (\`name\`, \`email\`, \`websiteUrl\`, \`phone\`, \`country\`)
-      VALUES (?, ?, ?, ?, ?)`;
+       (\`name\`, \`email\`, \`websiteUrl\`, \`phone\`, \`country\`, \`service\`)
+      VALUES (?, ?, ?, ?, ?, ?)`;
 
-   const params = [name, email, websiteUrl || "", phone, country];
+   const params = [name, email, websiteUrl || "", phone, country, service || ""];
 
    const [result] = await mysql.execute(sql, params);
    return { id: String(result.insertId) };
@@ -84,11 +84,11 @@
  /**
   * Update an existing Blueprint lead row.
   */
- async function updateBlueprintLead(id, { name, email, websiteUrl, phone, country }) {
+ async function updateBlueprintLead(id, { name, email, websiteUrl, phone, country, service }) {
    const sql = `UPDATE \`${TABLE}\`
-       SET \`name\` = ?, \`email\` = ?, \`websiteUrl\` = ?, \`phone\` = ?, \`country\` = ?
+       SET \`name\` = ?, \`email\` = ?, \`websiteUrl\` = ?, \`phone\` = ?, \`country\` = ?, \`service\` = ?
       WHERE \`id\` = ?`;
-   const params = [name, email, websiteUrl || "", phone, country, id];
+   const params = [name, email, websiteUrl || "", phone, country, service || "", id];
    await mysql.execute(sql, params);
    return findBlueprintLeadById(id);
  }

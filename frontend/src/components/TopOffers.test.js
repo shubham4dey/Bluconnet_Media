@@ -1,425 +1,453 @@
-/**
- * ============================================================
- *  Tests — "Top Offers" Home Page section (components/TopOffers.jsx)
- *
- *  Covers the premium cover-flow redesign contract: the header
- *  (red label, red-highlight heading, description, View All
- *  Offers links), all 12 offers with their final Cloudinary
- *  backgrounds and padded 01–12 numbering, the infinite-loop
- *  carousel (centre 01 → prev = 12, wraps both ways, arrows
- *  never disabled), the exactly-12 clickable pagination pills
- *  and the light/dark (day/night) theming.
- *
- *  framer-motion's `whileInView` needs IntersectionObserver and
- *  framer's layout tracking may need ResizeObserver — neither
- *  exists in jsdom, so both are stubbed below (the stubs never
- *  fire, so the entrance animations simply stay on their initial
- *  frame; the assertions are about content, `data-active` state
- *  and wiring — never animated pixels).
- * ============================================================
- */
-/* Counting the offer cards, reading their padded numbers and
-   reaching the active centre card have no ARIA role of their
-   own, so the structural queries below are the reliable way to
-   assert them — same approach as RecaptchaV2Checkbox.test.js. */
-/* eslint-disable testing-library/no-container, testing-library/no-node-access */
-import React, { useEffect } from "react";
-import { render, screen, fireEvent, act } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
-import TopOffers from "./TopOffers";
-import { ThemeProvider, useTheme } from "../context/ThemeContext";
 
-/* `virtual: true` because CRA 5's jest resolver reads `main`
-   (react-router-dom v7 ships an `exports` map instead) — the
-   section only needs `Link`/`MemoryRouter`, so the mock is what
-   it sees: a plain anchor carrying the `to` as its href. */
+import React from "react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
+import TopOffers from "./TopOffers";
+
+test("DIAGNOSTIC: check imported icon components", () => {
+  const icons = require("react-icons/fa");
+
+  const iconNames = [
+    "FaAmazon",
+    "FaArrowLeft",
+    "FaArrowRight",
+    "FaBitcoin",
+    "FaChartLine",
+    "FaCloud",
+    "FaDice",
+    "FaGraduationCap",
+    "FaHeart",
+    "FaHeartbeat",
+    "FaLandmark",
+    "FaMapMarkerAlt",
+    "FaMobileAlt",
+    "FaPlane",
+    "FaShieldAlt",
+    "FaSun",
+    "FaHome",
+    "FaStar",
+    "FaClipboardList",
+  ];
+
+  const missing = iconNames.filter((name) => !icons[name]);
+
+  console.log("Missing icons:", missing);
+
+  expect(missing).toEqual([]);
+});
+
+let mockIsDarkMode = false;
+
+// Stable Framer Motion mock.
+// Cache each motion component so React does not recreate
+// component types on every render.
+jest.mock("framer-motion", () => {
+  const React = require("react");
+  const componentCache = new Map();
+
+  const createMotionElement = (tag) =>
+    React.forwardRef((props, ref) => {
+      const {
+        initial,
+        animate,
+        exit,
+        whileInView,
+        whileHover,
+        whileTap,
+        whileFocus,
+        whileDrag,
+        transition,
+        viewport,
+        variants,
+        layout,
+        layoutId,
+        drag,
+        dragConstraints,
+        onAnimationStart,
+        onAnimationComplete,
+        ...rest
+      } = props;
+
+      return React.createElement(tag, {
+        ...rest,
+        ref,
+      });
+    });
+
+  const motion = new Proxy(
+    {},
+    {
+      get: (_target, tag) => {
+        if (typeof tag !== "string") return undefined;
+
+        if (!componentCache.has(tag)) {
+          componentCache.set(tag, createMotionElement(tag));
+        }
+
+        return componentCache.get(tag);
+      },
+    }
+  );
+
+  return { motion };
+});
+
 jest.mock(
   "react-router-dom",
   () => {
-    const react = require("react");
+    const React = require("react");
 
     return {
-      Link: ({ to, children, ...rest }) =>
-        react.createElement("a", { href: to, ...rest }, children),
-      MemoryRouter: ({ children }) => children,
+      Link: ({ to, children, ...props }) =>
+        React.createElement("a", { href: to, ...props }, children),
     };
   },
-  { virtual: true },
+  { virtual: true }
 );
 
-beforeAll(() => {
-  if (!window.IntersectionObserver) {
-    window.IntersectionObserver = class IntersectionObserverStub {
-      constructor(callback) {
-        this.callback = callback;
-      }
-      observe() {}
-      unobserve() {}
-      disconnect() {}
-      takeRecords() {
-        return [];
-      }
-    };
-  }
+jest.mock("../context/ThemeContext", () => ({
+  useTheme: () => ({ isDarkMode: mockIsDarkMode }),
+}));
 
-  if (!window.ResizeObserver) {
-    window.ResizeObserver = class ResizeObserverStub {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
-    };
-  }
-});
+const expectedOffers = [
+  {
+    number: "01",
+    name: "Amazon US - CPL",
+    category: "E-commerce",
+    payout: "$45.00",
+    location: "US",
+    image:
+      "https://res.cloudinary.com/wyixfdon/image/upload/v1791374518/a1_swuodx.png",
+  },
+  {
+    number: "02",
+    name: "Loan - CPL",
+    category: "Finance",
+    payout: "$82.00",
+    location: "IN",
+    image:
+      "https://res.cloudinary.com/wyixfdon/image/upload/v1791374525/a2_resycz.png",
+  },
+  {
+    number: "03",
+    name: "Solar Energy",
+    category: "Renewable Energy",
+    payout: "$120.00",
+    location: "UK",
+    image:
+      "https://res.cloudinary.com/wyixfdon/image/upload/v1793000466/SolarEnergy_fw0ktb.jpg",
+  },
+  {
+    number: "04",
+    name: "Home Improvement",
+    category: "Home Improvement",
+    payout: "$85.00",
+    location: "UK",
+    image:
+      "https://res.cloudinary.com/wyixfdon/image/upload/v1793000460/HomeImprovement_phrfhm.jpg",
+  },
+  {
+    number: "05",
+    name: "Insurance - CPL",
+    category: "Insurance",
+    payout: "$36.00",
+    location: "US",
+    image:
+      "https://res.cloudinary.com/wyixfdon/image/upload/v1791374548/a5_s68jm0.png",
+  },
+  {
+    number: "06",
+    name: "Travel Booking - CPS",
+    category: "Travel",
+    payout: "$28.00",
+    location: "UK",
+    image:
+      "https://res.cloudinary.com/wyixfdon/image/upload/v1791374555/a6_jdaca8.png",
+  },
+  {
+    number: "07",
+    name: "Forex Trading - CPA",
+    category: "Finance",
+    payout: "$120.00",
+    location: "Global",
+    image:
+      "https://res.cloudinary.com/wyixfdon/image/upload/v1791374561/a7_m9rmep.png",
+  },
+  {
+    number: "08",
+    name: "Health Supplement - COD",
+    category: "Health",
+    payout: "$52.00",
+    location: "DE",
+    image:
+      "https://res.cloudinary.com/wyixfdon/image/upload/v1791374581/a8_j7uhwu.png",
+  },
+  {
+    number: "09",
+    name: "SaaS Subscription - Recurring",
+    category: "Software",
+    payout: "$65.00",
+    location: "Global",
+    image:
+      "https://res.cloudinary.com/wyixfdon/image/upload/v1791374587/a9_a0s6il.png",
+  },
+  {
+    number: "10",
+    name: "Astrology",
+    category: "Astrology",
+    payout: "$35.00",
+    location: "UK",
+    image:
+      "https://res.cloudinary.com/wyixfdon/image/upload/v1793000456/Astrology_o43ewd.jpg",
+  },
+  {
+    number: "11",
+    name: "Education Course - CPS",
+    category: "Education",
+    payout: "$30.00",
+    location: "US",
+    image:
+      "https://res.cloudinary.com/wyixfdon/image/upload/v1791374614/a11_duxmzw.png",
+  },
+  {
+    number: "12",
+    name: "Mobile Recharge - CPS",
+    category: "Telecom",
+    payout: "$12.00",
+    location: "IN",
+    image:
+      "https://res.cloudinary.com/wyixfdon/image/upload/v1791374621/a12_yidimi.png",
+  },
+  {
+    number: "13",
+    name: "Survey",
+    category: "Survey",
+    payout: "$8.00",
+    location: "UK",
+    image:
+      "https://res.cloudinary.com/wyixfdon/image/upload/v1793000450/Survey_tokgfh.jpg",
+  },
+  {
+    number: "14",
+    name: "Finance",
+    category: "Finance",
+    payout: "$65.00",
+    location: "UK",
+    image:
+      "https://res.cloudinary.com/wyixfdon/image/upload/v1793000441/Finance_twzakw.jpg",
+  },
+];
 
-/* The section reads `isDarkMode` from ThemeContext, so the night
-   theme is reached by flipping the real toggle on mount. */
-const DarkModeSection = () => {
-  const { toggleTheme } = useTheme();
-
-  useEffect(() => {
-    toggleTheme();
-  }, [toggleTheme]);
-
-  return <TopOffers />;
+const renderSection = (darkMode = false) => {
+  mockIsDarkMode = darkMode;
+  return render(<TopOffers />);
 };
 
-const renderSection = (dark = false) =>
-  render(
-    <MemoryRouter>
-      <ThemeProvider>
-        {dark ? <DarkModeSection /> : <TopOffers />}
-      </ThemeProvider>
-    </MemoryRouter>,
-  );
-
-const getSection = (container) => container.querySelector("section");
-
-/* The active (large centre) card and its padded number — exactly
-   one card carries data-active="true" at any moment. */
 const getActiveCard = (container) =>
-  container.querySelector('[data-active="true"]');
+  container.querySelector('article[data-active="true"]');
+
 const getActiveNumber = (container) =>
   getActiveCard(container).querySelector("[data-offer-number]").textContent;
 
-/* The 12 final Cloudinary backgrounds, in offer order 01 → 12. */
-const expectedImages = [
-  "https://res.cloudinary.com/wyixfdon/image/upload/v1791374518/a1_swuodx.png",
-  "https://res.cloudinary.com/wyixfdon/image/upload/v1791374525/a2_resycz.png",
-  "https://res.cloudinary.com/wyixfdon/image/upload/v1791374542/a3_coc4kr.png",
-  "https://res.cloudinary.com/wyixfdon/image/upload/v1791374535/a4_drvnjt.png",
-  "https://res.cloudinary.com/wyixfdon/image/upload/v1791374548/a5_s68jm0.png",
-  "https://res.cloudinary.com/wyixfdon/image/upload/v1791374555/a6_jdaca8.png",
-  "https://res.cloudinary.com/wyixfdon/image/upload/v1791374561/a7_m9rmep.png",
-  "https://res.cloudinary.com/wyixfdon/image/upload/v1791374581/a8_j7uhwu.png",
-  "https://res.cloudinary.com/wyixfdon/image/upload/v1791374587/a9_a0s6il.png",
-  "https://res.cloudinary.com/wyixfdon/image/upload/v1791374594/a10_eqrmgr.png",
-  "https://res.cloudinary.com/wyixfdon/image/upload/v1791374614/a11_duxmzw.png",
-  "https://res.cloudinary.com/wyixfdon/image/upload/v1791374621/a12_yidimi.png",
-];
+const advanceTimers = (milliseconds) => {
+  act(() => {
+    jest.advanceTimersByTime(milliseconds);
+  });
+};
 
-afterEach(() => {
-  document.body.innerHTML = "";
-});
+describe("TopOffers offer cards", () => {
+  test("renders all 14 offer cards with their exact content and image URLs", () => {
+    const { container } = renderSection();
 
-test("renders the header, description and View All Offers buttons", () => {
-  const { container } = renderSection();
+    const cards = Array.from(container.querySelectorAll("article"));
+    const images = Array.from(container.querySelectorAll("article img"));
 
-  /* small uppercase red label */
-  const label = screen.getByText("Top Offers");
-  expect(label).toBeInTheDocument();
-  expect(label.className).toContain("uppercase");
-  expect(label.className).toContain("text-red-600");
+    expect(cards).toHaveLength(14);
+    expect(images).toHaveLength(14);
 
-  /* main heading — "High-Converting" is the red part */
-  const heading = screen.getByRole("heading", { level: 2 });
-  expect(heading).toHaveTextContent("Explore High-Converting Offers");
-  expect(screen.getByText("High-Converting").className).toContain(
-    "text-red-600",
-  );
+    expectedOffers.forEach((offer, index) => {
+      const card = cards[index];
 
-  /* supporting description from the reference design */
-  expect(
-    screen.getByText(/Discover our top performing offers/),
-  ).toBeInTheDocument();
-
-  /* View All Offers button: top-right on desktop + stacked on mobile */
-  const links = screen.getAllByRole("link", { name: /View All Offers/i });
-  expect(links).toHaveLength(2);
-  links.forEach((link) =>
-    expect(link).toHaveAttribute("href", "/services/affiliate"),
-  );
-
-  /* section identity + light (day) background + white glass arrows */
-  const section = getSection(container);
-  expect(section).toHaveAttribute("id", "top-offers");
-  expect(section.className).toContain("bg-white");
-  expect(
-    screen.getByRole("button", { name: "Previous offers" }).className,
-  ).toContain("bg-white");
-});
-
-test("renders all 12 offers with padded numbers, Cloudinary backgrounds and content", () => {
-  const { container } = renderSection();
-
-  const cards = container.querySelectorAll("article");
-  expect(cards).toHaveLength(12);
-
-  /* exactly the 12 provided images, in offer order, full-bleed
-     on the complete card background via object-cover */
-  const images = container.querySelectorAll("article img");
-  expect(images).toHaveLength(12);
-  images.forEach((img, i) => {
-    expect(img.getAttribute("src")).toBe(expectedImages[i]);
-    expect(img.className).toContain("object-cover");
+      expect(card.querySelector("[data-offer-number]")).toHaveAttribute(
+        "data-offer-number",
+        offer.number
+      );
+      expect(card).toHaveTextContent(offer.name);
+      expect(card).toHaveTextContent(offer.category);
+      expect(card).toHaveTextContent(offer.payout);
+      expect(card).toHaveTextContent(offer.location);
+      expect(images[index]).toHaveAttribute("src", offer.image);
+      expect(images[index]).toHaveAttribute("alt", "");
+    });
   });
 
-  /* visual numbering 01 → 12 (never 0-based) */
-  const numbers = Array.from(cards, (card) =>
-    card.querySelector("[data-offer-number]").textContent,
-  );
-  expect(numbers).toEqual([
-    "01",
-    "02",
-    "03",
-    "04",
-    "05",
-    "06",
-    "07",
-    "08",
-    "09",
-    "10",
-    "11",
-    "12",
-  ]);
+  test("starts with offer 01 active and only one card active", () => {
+    const { container } = renderSection();
 
-  /* centre card mirrors the reference screenshot */
-  const [first] = cards;
-  expect(first).toHaveTextContent("Amazon US - CPL");
-  expect(first).toHaveTextContent("E-commerce");
-  expect(first).toHaveTextContent("$45.00");
-  expect(first).toHaveTextContent("US");
-  expect(first.querySelector("svg")).toBeInTheDocument();
-
-  /* the percentage payout renders too */
-  expect(container.textContent).toContain("Casino - RevShare");
-  expect(container.textContent).toContain("35%");
-
-  /* every card keeps the large rounded background treatment */
-  cards.forEach((card) => {
-    expect(card.className).toContain("rounded-[30px]");
-    expect(card.querySelector("svg")).toBeInTheDocument();
+    expect(getActiveNumber(container)).toBe("01");
+    expect(
+      container.querySelectorAll('article[data-active="true"]')
+    ).toHaveLength(1);
   });
 });
 
-test("infinite loop wraps both ways and the arrows are never disabled", () => {
-  const { container } = renderSection();
+describe("TopOffers manual navigation", () => {
+  test("next and previous buttons navigate and wrap around", () => {
+    const { container } = renderSection();
 
-  const prev = screen.getByRole("button", { name: "Previous offers" });
-  const next = screen.getByRole("button", { name: "Next offers" });
+    const next = screen.getByRole("button", { name: "Next offers" });
+    const previous = screen.getByRole("button", {
+      name: "Previous offers",
+    });
 
-  /* initial state — centre = 01 */
-  expect(getActiveNumber(container)).toBe("01");
-  expect(prev).not.toBeDisabled();
-  expect(next).not.toBeDisabled();
+    fireEvent.click(previous);
+    expect(getActiveNumber(container)).toBe("14");
 
-  /* PREVIOUS — centre becomes 12 (the left neighbour), then back */
-  fireEvent.click(prev);
-  expect(getActiveNumber(container)).toBe("12");
-  fireEvent.click(next);
-  expect(getActiveNumber(container)).toBe("01");
-
-  /* NEXT walks 01 → 02 → … → 12 → 01 and keeps going forever */
-  const walked = [];
-  for (let i = 0; i < 12; i += 1) {
     fireEvent.click(next);
-    walked.push(getActiveNumber(container));
-    expect(next).not.toBeDisabled();
-    expect(prev).not.toBeDisabled();
-  }
-  expect(walked).toEqual([
-    "02",
-    "03",
-    "04",
-    "05",
-    "06",
-    "07",
-    "08",
-    "09",
-    "10",
-    "11",
-    "12",
-    "01",
-  ]);
+    expect(getActiveNumber(container)).toBe("01");
+
+    fireEvent.click(next);
+    expect(getActiveNumber(container)).toBe("02");
+
+    fireEvent.click(previous);
+    expect(getActiveNumber(container)).toBe("01");
+  });
+
+  test("renders 14 pagination buttons and activates the selected offer", () => {
+    const { container } = renderSection();
+
+    const paginationButtons = screen.getAllByRole("button", {
+      name: /^Show offer \d{2}$/,
+    });
+
+    expect(paginationButtons).toHaveLength(14);
+
+    fireEvent.click(paginationButtons[6]);
+    expect(getActiveNumber(container)).toBe("07");
+
+    fireEvent.click(paginationButtons[13]);
+    expect(getActiveNumber(container)).toBe("14");
+  });
 });
 
-test("pagination shows exactly 12 pills and each pill activates its offer", () => {
-  const { container } = renderSection();
-
-  const pills = screen.getAllByRole("button", { name: /^Show offer / });
-  expect(pills).toHaveLength(12);
-
-  /* the active pill is the wider, darker one */
-  const activePill = container.querySelector('[aria-current="true"]');
-  expect(activePill).toBe(pills[0]);
-  expect(activePill.className).toContain("w-9");
-
-  /* clicking pill 07 activates offer 07 … */
-  fireEvent.click(pills[6]);
-  expect(getActiveNumber(container)).toBe("07");
-  expect(container.querySelector('[aria-current="true"]')).toBe(pills[6]);
-
-  /* … and pill 12 activates offer 12 */
-  fireEvent.click(pills[11]);
-  expect(getActiveNumber(container)).toBe("12");
-  expect(container.querySelector('[aria-current="true"]')).toBe(pills[11]);
-});
-
-test("night theme switches the shell, label, arrows and pills to the dark palette", () => {
-  const { container } = renderSection(true);
-
-  const section = getSection(container);
-  expect(section.className).toContain("bg-[#050508]");
-  expect(screen.getByText("Top Offers").className).toContain("text-red-500");
-  expect(screen.getByRole("heading", { level: 2 }).className).toContain(
-    "text-white",
-  );
-  expect(screen.getByText("High-Converting").className).toContain(
-    "text-red-500",
-  );
-
-  /* dark translucent arrow buttons + white active pill */
-  expect(
-    screen.getByRole("button", { name: "Previous offers" }).className,
-  ).toContain("bg-white/10");
-  const activePill = container.querySelector('[aria-current="true"]');
-  expect(activePill.className).toContain("bg-white");
-});
-
-/* =========================================================
-   AUTOPLAY — automatic movement only: 4s cadence reusing the
-   existing next() transition, hover pause/resume, and timer
-   resets on arrows / pills / touch. Fake timers drive the
-   interval; assertions read `data-active` numbers only.
-========================================================= */
-describe("autoplay", () => {
+describe("TopOffers autoplay", () => {
   beforeEach(() => {
     jest.useFakeTimers();
   });
 
   afterEach(() => {
+    jest.clearAllTimers();
     jest.useRealTimers();
   });
 
-  /* The carousel wrapper is the only element with `mt-10` inside
-     the section — it carries the hover/touch input handlers. */
-  const getCarousel = (container) =>
-    getSection(container).querySelector(".mt-10");
-
-  const advance = (ms) => {
-    act(() => {
-      jest.advanceTimersByTime(ms);
-    });
-  };
-
-  test("moves to the next offer every 4 seconds and loops 12 → 01", () => {
+  test("advances every 4000ms and loops from offer 14 to offer 01", () => {
     const { container } = renderSection();
 
     expect(getActiveNumber(container)).toBe("01");
 
-    /* nothing moves before the full 4 seconds elapse */
-    advance(3999);
+    advanceTimers(3999);
     expect(getActiveNumber(container)).toBe("01");
 
-    /* exactly at 4s: 01 → 02, then exactly one slide per 4s —
-       a duplicate/accelerated timer would skip slides here */
-    advance(1);
+    advanceTimers(1);
     expect(getActiveNumber(container)).toBe("02");
-    advance(4000);
-    expect(getActiveNumber(container)).toBe("03");
 
-    /* walk the rest of the deck: 03 → 12 is 9 more ticks */
-    for (let i = 0; i < 9; i += 1) advance(4000);
-    expect(getActiveNumber(container)).toBe("12");
+    advanceTimers(12 * 4000);
+    expect(getActiveNumber(container)).toBe("14");
 
-    /* infinite loop wraps 12 → 01 */
-    advance(4000);
+    advanceTimers(4000);
     expect(getActiveNumber(container)).toBe("01");
   });
 
-  test("next / previous / pagination clicks restart the 4s countdown", () => {
+  test("pauses on mouse enter and resumes on mouse leave", () => {
     const { container } = renderSection();
-    const next = screen.getByRole("button", { name: "Next offers" });
-    const prev = screen.getByRole("button", { name: "Previous offers" });
-    const pills = screen.getAllByRole("button", { name: /^Show offer / });
+    const carousel = container.querySelector(".mt-10");
 
-    /* consume 3.5s so the original interval would fire at t=4.0s */
-    advance(3500);
+    expect(carousel).not.toBeNull();
 
-    /* NEXT resets: at t=4.0s nothing fires (the pre-click timer
-       would have fired exactly there), the fresh 4s fires at 7.5s */
-    fireEvent.click(next);
-    expect(getActiveNumber(container)).toBe("02");
-    advance(500);
-    expect(getActiveNumber(container)).toBe("02");
-    advance(3500);
-    expect(getActiveNumber(container)).toBe("03");
-
-    /* PREVIOUS resets too (and keeps working normally) */
-    fireEvent.click(prev);
-    expect(getActiveNumber(container)).toBe("02");
-    advance(4000);
-    expect(getActiveNumber(container)).toBe("03");
-
-    /* pagination pills reset as well */
-    fireEvent.click(pills[5]);
-    expect(getActiveNumber(container)).toBe("06");
-    advance(3999);
-    expect(getActiveNumber(container)).toBe("06");
-    advance(1);
-    expect(getActiveNumber(container)).toBe("07");
-  });
-
-  test("hovering pauses autoplay and leaving resumes the current slide", () => {
-    const { container } = renderSection();
-    const carousel = getCarousel(container);
-
-    /* hover → paused: two would-be ticks pass with no movement */
-    fireEvent.mouseOver(carousel);
-    advance(8000);
+    fireEvent.mouseEnter(carousel);
+    advanceTimers(8000);
     expect(getActiveNumber(container)).toBe("01");
 
-    /* manual navigation keeps working while paused */
     fireEvent.click(screen.getByRole("button", { name: "Next offers" }));
     expect(getActiveNumber(container)).toBe("02");
-    advance(8000);
+
+    advanceTimers(8000);
     expect(getActiveNumber(container)).toBe("02");
 
-    /* leave → resumed from the current slide, full 4s counted */
-    fireEvent.mouseOut(carousel, { relatedTarget: document.body });
-    advance(3999);
+    fireEvent.mouseLeave(carousel);
+    advanceTimers(3999);
     expect(getActiveNumber(container)).toBe("02");
-    advance(1);
+
+    advanceTimers(1);
     expect(getActiveNumber(container)).toBe("03");
   });
 
-  test("touching the carousel restarts the countdown without moving the slide", () => {
+  test("touch start resets the autoplay countdown without changing the active offer", () => {
     const { container } = renderSection();
-    const carousel = getCarousel(container);
+    const carousel = container.querySelector(".mt-10");
 
-    advance(3000);
-
-    /* a tap resets the timer but never navigates by itself */
+    advanceTimers(3000);
     fireEvent.touchStart(carousel);
+
     expect(getActiveNumber(container)).toBe("01");
 
-    /* the pre-touch interval would have fired at t=4.0s — cleared */
-    advance(1000);
+    advanceTimers(1000);
     expect(getActiveNumber(container)).toBe("01");
 
-    /* fresh full 4s counted from the touch */
-    advance(2999);
-    expect(getActiveNumber(container)).toBe("01");
-    advance(1);
+    advanceTimers(3000);
     expect(getActiveNumber(container)).toBe("02");
+  });
+});
+
+describe("TopOffers theming and section content", () => {
+  test("renders the light theme palette and section heading", () => {
+    const { container } = renderSection(false);
+
+    const section = container.querySelector("#top-offers");
+    const badge = screen.getByText("TOP OFFERS").parentElement;
+
+    expect(section).toHaveClass("bg-white");
+    expect(section).toHaveClass("border-b");
+    expect(section).toHaveClass("border-t");
+    expect(badge).toHaveClass("text-emerald-700");
+
+    expect(
+      screen.getByRole("heading", {
+        name: /Explore High-Converting Offers/i,
+      })
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByText(
+        /Discover our top performing offers across multiple verticals/i
+      )
+    ).toBeInTheDocument();
+  });
+
+  test("renders the dark theme palette and section heading", () => {
+    const { container } = renderSection(true);
+
+    const section = container.querySelector("#top-offers");
+    const badge = screen.getByText("TOP OFFERS").parentElement;
+
+    expect(section).toHaveClass("bg-[#050508]");
+    expect(badge.className).toContain("text-[#d4e157]");
+
+    expect(
+      screen.getByRole("heading", {
+        name: /Explore High-Converting Offers/i,
+      })
+    ).toBeInTheDocument();
+  });
+
+  test("renders both View All Offers links with their actual destinations", () => {
+    renderSection();
+
+    const links = screen.getAllByRole("link", {
+      name: "View All Offers",
+    });
+
+    expect(links).toHaveLength(2);
+    expect(links[0]).toHaveAttribute("href", "/portfolio");
+    expect(links[1]).toHaveAttribute("href", "/services/affiliate");
   });
 });

@@ -71,17 +71,20 @@ const Footer = () => {
     },
   ];
 
+  // Footer headings
   const headingClass = `
     ${isDarkMode ? "text-white" : "text-gray-900"}
     font-bold
     text-[15px]
     md:text-base
+    lg:text-[16px]
     tracking-wider
     uppercase
     relative
     inline-block
   `;
 
+  // Original heading underline - unchanged
   const headingLineClass = `
     absolute
     -bottom-1
@@ -96,21 +99,18 @@ const Footer = () => {
     }
   `;
 
+  // Footer navigation links
   const linkClass = `
     ${isDarkMode ? "text-gray-400" : "text-gray-600"}
     ${isDarkMode ? "hover:text-[#d4e157]" : "hover:text-emerald-600"}
     transition-all
     duration-300
-    text-[15px]
-    md:text-base
+    text-[14px]
+    sm:text-[15px]
+    lg:text-base
+    font-medium
     block
     hover:translate-x-1
-  `;
-
-  const normalTextClass = `
-    ${isDarkMode ? "text-gray-400" : "text-gray-600"}
-    text-[15px]
-    md:text-base
   `;
 
   return (
@@ -119,9 +119,7 @@ const Footer = () => {
         isDarkMode ? "bg-[#0a0e27]" : "bg-white"
       } relative overflow-hidden transition-colors duration-500`}
     >
-      {/* =========================================================
-          BACKGROUND GLOW EFFECTS
-      ========================================================= */}
+      {/* BACKGROUND GLOW EFFECTS */}
 
       <div
         className={`absolute top-0 left-0 w-96 h-96 ${
@@ -135,9 +133,7 @@ const Footer = () => {
         } rounded-full blur-3xl pointer-events-none`}
       />
 
-      {/* =========================================================
-          SUBTLE GRID
-      ========================================================= */}
+      {/* SUBTLE GRID */}
 
       <div
         className="absolute inset-0 opacity-[0.02] pointer-events-none"
@@ -149,10 +145,8 @@ const Footer = () => {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 relative z-10">
-        {/* =======================================================
-            MAIN FOOTER CONTENT
-        ======================================================= */}
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-16 relative z-10">
+        {/* MAIN FOOTER CONTENT */}
 
         <div
           className="
@@ -162,16 +156,16 @@ const Footer = () => {
             lg:grid-cols-[3.4fr_1.7fr_1.7fr_1.7fr_2.5fr]
             gap-x-8
             xl:gap-x-10
-            gap-y-12
+            gap-y-10
+            lg:gap-y-12
             mb-14
           "
         >
-          {/* =====================================================
-              COLUMN 1 — BRAND / ABOUT
-          ===================================================== */}
+          {/* COLUMN 1 — BRAND / ABOUT */}
 
           <div className="sm:col-span-2 lg:col-span-1">
-            {/* Logo */}
+            {/* Logo - unchanged */}
+
             <div className="flex items-center space-x-3 mb-6">
               <div className="w-12 h-12 flex items-center justify-center relative flex-shrink-0">
                 <img
@@ -205,10 +199,11 @@ const Footer = () => {
             </div>
 
             {/* About */}
+
             <p
               className={`${
                 isDarkMode ? "text-gray-400" : "text-gray-600"
-              } text-[15px] md:text-base leading-7 max-w-[390px] mb-8 text-start`}
+              } text-[14px] sm:text-[15px] lg:text-base font-medium leading-7 max-w-[390px] mb-8 text-start`}
             >
               At BluConnet Media, we're a vibrant collective of imaginative
               individuals united by a common purpose. With unwavering dedication
@@ -216,9 +211,7 @@ const Footer = () => {
               dynamic products and services.
             </p>
 
-            {/* =====================================================
-                SOCIAL ICONS
-            ===================================================== */}
+            {/* SOCIAL ICONS */}
 
             <div className="flex flex-wrap gap-3">
               {socialLinks.map((social, index) => (
@@ -228,34 +221,46 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className={`relative w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 hover:scale-110 group ${
-                    isDarkMode ? "bg-white/5" : "bg-gray-100"
-                  }`}
+                  className={`relative
+                    w-10 h-10
+                    sm:w-11 sm:h-11
+                    lg:w-11 lg:h-11
+                    rounded-full
+                    flex items-center justify-center
+                    flex-shrink-0
+                    transition-all duration-300
+                    hover:scale-110
+                    group
+                    ${isDarkMode ? "bg-white/5" : "bg-gray-100"}`}
                 >
                   {/* Tooltip */}
+
                   <span
                     className={`pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-semibold text-white shadow-lg opacity-0 invisible translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 z-50 ${social.tooltipColor}`}
                   >
                     {social.label}
 
-                    {/* Tooltip Arrow */}
                     <span
                       className={`absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent ${social.arrowColor}`}
                     />
                   </span>
 
                   {/* Social Icon */}
+
                   <social.icon
-                    className={`${social.color} text-base md:text-lg transition-transform duration-300 group-hover:scale-110`}
+                    className={`${social.color}
+                      text-lg
+                      sm:text-xl
+                      lg:text-xl
+                      transition-transform duration-300
+                      group-hover:scale-110`}
                   />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* =====================================================
-              COLUMN 2 — NAVIGATION
-          ===================================================== */}
+          {/* COLUMN 2 — NAVIGATION */}
 
           <div className="text-start">
             <h4 className={headingClass}>
@@ -295,9 +300,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* =====================================================
-              COLUMN 3 — LICENCE
-          ===================================================== */}
+          {/* COLUMN 3 — LICENCE */}
 
           <div className="text-start">
             <h4 className={headingClass}>
@@ -306,8 +309,7 @@ const Footer = () => {
             </h4>
 
             <ul className="space-y-4 mt-6">
-
-               <li>
+              <li>
                 <Link to="/blog" className={linkClass}>
                   Blogs
                 </Link>
@@ -318,6 +320,7 @@ const Footer = () => {
                   News
                 </Link>
               </li>
+
               <li>
                 <Link to="/privacy-policy" className={linkClass}>
                   Privacy Policy
@@ -332,9 +335,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* =====================================================
-              COLUMN 4 — INDUSTRIES
-          ===================================================== */}
+          {/* COLUMN 4 — INDUSTRIES */}
 
           <div className="text-start">
             <h4 className={headingClass}>
@@ -375,9 +376,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* =====================================================
-              COLUMN 5 — CONTACT
-          ===================================================== */}
+          {/* COLUMN 5 — CONTACT */}
 
           <div className="text-start min-w-0">
             <h4 className={headingClass}>
@@ -387,6 +386,7 @@ const Footer = () => {
 
             <div className="space-y-5 mt-6">
               {/* PHONE */}
+
               <div className="flex items-center gap-3 group min-w-0">
                 <div
                   className={`w-10 h-10 ${
@@ -396,7 +396,7 @@ const Footer = () => {
                   <FaPhone
                     className={`${
                       isDarkMode ? "text-[#d4e157]" : "text-emerald-600"
-                    } text-sm`}
+                    } text-base`}
                   />
                 </div>
 
@@ -406,7 +406,7 @@ const Footer = () => {
                     isDarkMode
                       ? "text-gray-400 group-hover:text-[#d4e157]"
                       : "text-gray-600 group-hover:text-emerald-600"
-                  } transition-colors duration-300 text-[15px] md:text-base whitespace-nowrap`}
+                  } transition-colors duration-300 text-[14px] sm:text-[15px] lg:text-base font-medium break-words`}
                 >
                   +44 7450635355
                 </a>
@@ -432,22 +432,23 @@ const Footer = () => {
                     isDarkMode
                       ? "text-gray-400 group-hover:text-[#06b6d4]"
                       : "text-gray-600 group-hover:text-cyan-600"
-                  } transition-colors duration-300 text-[15px] md:text-base whitespace-nowrap`}
+                  } transition-colors duration-300 text-[13px] sm:text-sm lg:text-[13px] xl:text-sm 2xl:text-base font-medium whitespace-nowrap flex-shrink-0 tracking-tight`}
                 >
                   info@bluconnetmedia.com
                 </a>
               </div>
 
               {/* ADDRESS */}
+
               <div className="flex items-start gap-3 group min-w-0">
                 <div className="w-10 h-10 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-105">
-                  <FaLocationDot className="text-orange-500 text-sm" />
+                  <FaLocationDot className="text-orange-500 text-base" />
                 </div>
 
                 <address
                   className={`${
                     isDarkMode ? "text-gray-400" : "text-gray-600"
-                  } text-[15px] md:text-base not-italic leading-6 pt-1 max-w-[250px]`}
+                  } text-[14px] sm:text-[15px] lg:text-base font-medium not-italic leading-6 pt-1 max-w-[250px]`}
                 >
                   Shaggy Calf Lane, Slough,
                   <br />
@@ -458,6 +459,7 @@ const Footer = () => {
               </div>
 
               {/* JOIN US */}
+
               <Link
                 to="/contact"
                 className={`flex items-center gap-3 group min-w-0 transition-all duration-300 ${
@@ -478,11 +480,11 @@ const Footer = () => {
                       isDarkMode
                         ? "text-gray-400 group-hover:text-[#d4e157]"
                         : "text-gray-600 group-hover:text-emerald-600"
-                    } text-sm transition-colors duration-300`}
+                    } text-base transition-colors duration-300`}
                   />
                 </div>
 
-                <span className="text-[15px] md:text-base transition-colors duration-300">
+                <span className="text-[14px] sm:text-[15px] lg:text-base font-medium transition-colors duration-300">
                   Join Us
                 </span>
               </Link>
@@ -490,9 +492,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* =========================================================
-            GRADIENT DIVIDER
-        ========================================================= */}
+        {/* GRADIENT DIVIDER - UNCHANGED */}
 
         <div
           className={`w-full h-px bg-gradient-to-r ${
@@ -502,12 +502,10 @@ const Footer = () => {
           } mb-8`}
         />
 
-        {/* =========================================================
-            BOTTOM BAR
-        ========================================================= */}
+        {/* BOTTOM BAR */}
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-[14px] md:text-base">
+          <div className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-[14px] md:text-base font-medium">
             <Link
               to="/privacy-policy"
               className={`${
@@ -534,7 +532,7 @@ const Footer = () => {
           <div
             className={`${
               isDarkMode ? "text-gray-500" : "text-gray-500"
-            } text-[14px] md:text-base text-center md:text-right`}
+            } text-[13px] sm:text-[14px] md:text-base font-medium text-center md:text-right`}
           >
             © {new Date().getFullYear()} BluConnet Media. All rights reserved
           </div>

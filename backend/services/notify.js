@@ -46,6 +46,7 @@ function blueprintEmailBody(payload) {
     : "Not provided";
   return (
     `Name: ${payload.name || ""}\n` +
+    `Service: ${payload.service || "Not provided"}\n` +
     `Business Email: ${payload.email || ""}\n` +
     `Website URL: ${website}\n` +
     `Phone Number: ${payload.phone || ""}\n` +

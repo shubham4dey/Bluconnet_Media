@@ -74,16 +74,15 @@ function renderAdmin() {
   return render(<AdminNews />);
 }
 
-function fillRequiredFields() {
+function fillRequiredFields(container) {
   fireEvent.change(screen.getByPlaceholderText("News Heading"), {
     target: { value: "Cloudinary article" },
   });
   fireEvent.change(screen.getByPlaceholderText("Short Description"), {
     target: { value: "short" },
   });
-  fireEvent.change(screen.getByPlaceholderText("Full Details"), {
-    target: { value: "body" },
-  });
+  const editor = container.querySelector('textarea[name="fullContent"]');
+  fireEvent.change(editor, { target: { value: "body" } });
 }
 
 function chooseImage(container) {
@@ -114,7 +113,7 @@ test("publishes the Cloudinary secure_url even when the upload is still running"
   const { container } = renderAdmin();
   await waitFor(() => expect(listAdminNews).toHaveBeenCalled());
 
-  fillRequiredFields();
+  fillRequiredFields(container);
   chooseImage(container);
   expect(uploadNewsImageFile).toHaveBeenCalledTimes(1);
 
@@ -141,7 +140,7 @@ test("a publish that waits for the upload stores the Cloudinary URL too", async 
   const { container } = renderAdmin();
   await waitFor(() => expect(listAdminNews).toHaveBeenCalled());
 
-  fillRequiredFields();
+  fillRequiredFields(container);
   chooseImage(container);
 
   // The existing UX guard: the submit button is unavailable while uploading.
@@ -189,7 +188,7 @@ test("a failed upload is reported and no broken image path is published", async 
   const { container } = renderAdmin();
   await waitFor(() => expect(listAdminNews).toHaveBeenCalled());
 
-  fillRequiredFields();
+  fillRequiredFields(container);
   chooseImage(container);
 
   await screen.findByText(/Image upload failed: cloudinary down/i);
@@ -198,6 +197,29 @@ test("a failed upload is reported and no broken image path is published", async 
   await waitFor(() => expect(createNews).toHaveBeenCalledTimes(1));
   expect(createNews.mock.calls[0][0].imageUrl).toBe("");
 });
+test("heading displays the actual number of news cards", async () => {
+  listAdminNews.mockResolvedValue({
+    ok: true,
+    data: [
+      { id: "1", title: "fgfd", shortDesc: "gds", fullContent: "", imageUrl: "", date: "2026-11-25" },
+      { id: "2", title: "Hiii", shortDesc: "Welcome our News", fullContent: "", imageUrl: "", date: "2026-11-24" },
+      { id: "3", title: "Kashif", shortDesc: "Md Kashif Khan", fullContent: "", imageUrl: "", date: "2026-11-12" },
+      { id: "4", title: "Test1", shortDesc: "Local1", fullContent: "", imageUrl: "", date: "2026-11-02" },
+      { id: "5", title: "Article 5", shortDesc: "desc 5", fullContent: "", imageUrl: "", date: "2026-11-01" },
+      { id: "6", title: "Article 6", shortDesc: "desc 6", fullContent: "", imageUrl: "", date: "2026-10-31" },
+    ],
+  });
+
+  renderAdmin();
+  await waitFor(() => expect(listAdminNews).toHaveBeenCalled());
+
+  expect(screen.getByRole("heading", { name: /Manage Existing News \(6\)/i })).toBeInTheDocument();
+});
+
+
+
+
+
 
 /* --------------------------------------------------------------------------
    SECURITY regression: the gate used to be `localStorage.bluconnet_admin_auth

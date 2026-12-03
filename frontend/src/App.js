@@ -58,6 +58,8 @@ import FormSuccess from "./pages/FormSuccess";
 import DigitalServices from "./pages/DigitalServices";
 import RecaptchaProtection from "./components/RecaptchaProtection";
 import RecaptchaV2Checkbox from "./components/RecaptchaV2Checkbox";
+import Christmas from "./pages/Christmas";
+
 
 // Lazy-loaded AI assistant (zero impact on initial page load)
 const Chatbot = lazy(() => import("./components/chatbot/Chatbot"));
@@ -211,6 +213,7 @@ function App() {
             <Route path="/services/email" element={<EmailMarketing />} />
             <Route path="/services/lead" element={<LeadGeneration />} />
             <Route path="/services/content" element={<ContentMarketing />} />
+            <Route path="/christmas" element={<Christmas />} />
             <Route
               path="/services/affiliate"
               element={<AffiliateMarketing />}

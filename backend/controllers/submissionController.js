@@ -34,6 +34,26 @@ function findDuplicateLead(email, phone) {
 }
 
 /* ---------------- helper: extract client info ---------------- */
+
+/* "Which service are you looking for?" dropdown options (Christmas page;
+   pages/Christmas.jsx SERVICE_GROUPS). A submitted `service` value, when
+   present, must match one of these. Empty is allowed for compatibility
+   with submissions that omit the field. */
+const BLUEPRINT_SERVICES = new Set([
+  "Email Marketing",
+  "Lead Generation",
+  "Content Marketing",
+  "Affiliate Marketing",
+  "HTML & WEB App",
+  "Social Media Marketing",
+  "Web Design & Development",
+  "SEO Marketing",
+  "E-Commerce Marketing",
+  "CRM & Graphic Designing",
+  "Data Analytics & Research",
+  "Mobile Marketing",
+]);
+
 function clientInfo(req) {
   return {
     /* SECURITY: `req.ip` (proxy-aware, bounded) instead of the raw, fully
@@ -71,6 +91,13 @@ exports.createLead = async (req, res) => {
   const isBlueprint = data.leadSource === "blueprint_campaign";
   const duplicate = findDuplicateLead(data.email, data.phone);
 
+  /* Validate Blueprint campaign `service` against the dropdown options.
+     Empty (omitted) stays allowed for compatibility with older submissions. */
+  const service = data.service || "";
+  if (isBlueprint && service !== "" && !BLUEPRINT_SERVICES.has(service)) {
+    return bad(res, ["Please select a valid service"]);
+  }
+
   let mysqlRecord = null;
 
   /* Blueprint Campaign: MySQL storage is mandatory. MySQL is always checked
@@ -88,6 +115,7 @@ exports.createLead = async (req, res) => {
           websiteUrl: data.websiteUrl,
           phone: data.phone,
           country: data.country,
+          service: data.service,
         });
       } else {
         mysqlRecord = await blueprintLeadModel.insertBlueprintLead({
@@ -96,6 +124,7 @@ exports.createLead = async (req, res) => {
           websiteUrl: data.websiteUrl,
           phone: data.phone,
           country: data.country,
+          service: data.service,
         });
       }
     } catch (mysqlErr) {

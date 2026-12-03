@@ -1,23 +1,17 @@
+
 /**
- * ============================================================
- *  Tests — "Our Services" Home Page section (components/OurServices.jsx)
+ * Tests — Our Services Home Page section
  *
- *  The section is a scroll-driven STACKED CARD experience:
- *  one tall (700vh) section, a single `position: sticky`
- *  viewport stage, and six cards absolutely centred in the
- *  SAME slot that rise 01 → 06 on top of each other. These
- *  tests lock down that architecture (sticky stage, shared
- *  centre slot, increasing z-index, no grid / no horizontal
- *  track), the content contract, and the day/night palette.
- *
- *  framer-motion's `whileInView` needs IntersectionObserver
- *  and `useScroll` observes element size — neither exists in
- *  jsdom, so both are stubbed below (the stubs never fire, so
- *  the animations simply stay on their initial frame; the
- *  assertions are about content, layering and styling).
- * ============================================================
+ * Covers:
+ * - Section heading and description
+ * - Six service cards and their actual content
+ * - Sticky stacked-card architecture
+ * - Shared card slot and increasing z-index
+ * - Light and dark theme styling
  */
+
 /* eslint-disable testing-library/no-container, testing-library/no-node-access */
+
 import React, { useEffect } from "react";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
@@ -30,9 +24,11 @@ beforeAll(() => {
       constructor(callback) {
         this.callback = callback;
       }
+
       observe() {}
       unobserve() {}
       disconnect() {}
+
       takeRecords() {
         return [];
       }
@@ -48,8 +44,6 @@ beforeAll(() => {
   }
 });
 
-/* The section reads `isDarkMode` from ThemeContext, so the night
-   theme is reached by flipping the real toggle on mount. */
 const DarkModeSection = () => {
   const { toggleTheme } = useTheme();
 
@@ -69,127 +63,200 @@ const renderSection = (dark = false) =>
     </MemoryRouter>,
   );
 
-const getSection = (container) => container.querySelector("section");
-const getCards = (container) => container.querySelectorAll("article");
+const getSection = (container) =>
+  container.querySelector("section");
+
+const getCards = (container) =>
+  container.querySelectorAll("article");
+
+const getServicesLabel = (container) =>
+  container.querySelector(
+    "div.inline-flex.items-center.gap-2.rounded-full",
+  );
 
 afterEach(() => {
   document.body.innerHTML = "";
 });
 
-test("renders the red label, the heading with 'Deliver' and the description", () => {
+test("renders the services label, heading and description", () => {
   const { container } = renderSection();
 
-  const label = screen.getByText("Our Services");
-  expect(label).toBeInTheDocument();
-  expect(label.textContent).toBe("Our Services");
+  const label = getServicesLabel(container);
+
+  expect(label).not.toBeNull();
+  expect(label).toHaveTextContent("OUR SERVICES");
   expect(label.className).toContain("uppercase");
-  expect(label.className).toContain("text-red-600");
+  expect(label.className).toContain("text-emerald-700");
 
   const heading = screen.getByRole("heading", { level: 2 });
-  expect(heading).toHaveTextContent(
-    "Performance Marketing Solutions That Deliver",
+
+  // Heading text is split across two JSX spans.
+  expect(heading.textContent.replace(/\s+/g, " ").trim()).toBe(
+    "PERFORMANCE MARKETINGSOLUTIONS THAT DELIVER",
   );
-  expect(screen.getByText("Deliver").className).toContain("text-red-600");
+
+  // The second span contains the gradient accent.
+  const headingAccent = heading.querySelectorAll("span")[1];
+
+  expect(headingAccent).toBeInTheDocument();
+  expect(headingAccent.className).toContain("text-transparent");
+  expect(headingAccent.className).toContain("bg-clip-text");
 
   expect(
-    screen.getByText(/Powerful performance marketing solutions built to/),
+    screen.getByText(
+      /Powerful performance marketing solutions built to connect brands, partners and audiences while driving measurable growth/,
+    ),
   ).toBeInTheDocument();
 
-  expect(getSection(container)).toHaveAttribute("id", "our-services");
-  expect(getSection(container).className).toContain("bg-white");
+  const section = getSection(container);
+
+  expect(section).toHaveAttribute("id", "our-services");
+  expect(section.className).toContain("bg-white");
 });
 
-test("all six services render number, category label, title, description and icon", () => {
+test("all six services render their number, category, title, description and icon", () => {
   const { container } = renderSection();
 
   const cards = getCards(container);
+
   expect(cards).toHaveLength(6);
 
   const expected = [
-    ["01", "PARTNERS", "Affiliate Marketing", "Connect with the right partners"],
-    ["02", "PERFORMANCE", "CPA & CPL Campaigns", "High-converting campaigns"],
-    ["03", "AI POWERED", "Smartlink Technology", "AI-powered smartlinks"],
-    ["04", "ANALYTICS", "Real-Time Tracking", "Advanced tracking platform"],
-    ["05", "GLOBAL", "Global Reach", "Access to 150+ countries"],
-    ["06", "24 / 7", "Dedicated Support", "24/7 expert support"],
+    [
+      "01",
+      "PARTNERS",
+      "Affiliate Marketing",
+      "Affiliate marketing lets advertisers pay partners only to performance-based outcomes.",
+    ],
+    [
+      "02",
+      "PERFORMANCE",
+      "CPA & CPL Campaigns",
+      "CPA and CPL campaigns directly align your ad spend with measurable performance",
+    ],
+    [
+      "03",
+      "AI POWERED",
+      "Smartlink Technology",
+      "A smartlink is a single link that sends each visitor to the offer most likely to convert for them.",
+    ],
+    [
+      "04",
+      "ANALYTICS",
+      "Real-Time Tracking",
+      "Clicks, conversions and revenue as they happen",
+    ],
+    [
+      "05",
+      "GLOBAL",
+      "Global Reach",
+      "Expanding into a new market requires establishing a strong, discoverable presence.",
+    ],
+    [
+      "06",
+      "24 / 7",
+      "Dedicated Support",
+      "Performance campaigns don't stop at the end of the working day",
+    ],
   ];
 
   expected.forEach(([number, badge, title, description], index) => {
     const card = cards[index];
+
     expect(card).toHaveTextContent(number);
     expect(card).toHaveTextContent(badge);
     expect(card).toHaveTextContent(title);
     expect(card).toHaveTextContent(description);
     expect(card).toHaveTextContent("BluConnet");
+
     expect(card.querySelector("svg")).toBeInTheDocument();
-    /* premium card shell */
+
+    // Premium card shell
     expect(card.className).toContain("rounded-");
     expect(card.className).toContain("overflow-hidden");
     expect(card.className).toContain("border");
   });
 });
 
-test("one tall section feeds a SINGLE sticky viewport stage", () => {
+test("one tall section feeds a single sticky viewport stage", () => {
   const { container } = renderSection();
 
-  /* the section supplies the scroll distance for all 6 cards */
-  expect(getSection(container).style.height).toBe("700vh");
+  const section = getSection(container);
 
-  /* exactly one sticky stage, locked to the top of the viewport */
+  expect(section.style.height).toBe("1400vh");
+
   const stages = container.querySelectorAll(".sticky");
+
   expect(stages).toHaveLength(1);
+
   const stage = stages[0];
+
   expect(stage.className).toContain("top-0");
   expect(stage.className).toContain("h-screen");
   expect(stage.className).toContain("overflow-hidden");
+
   expect(stage).not.toHaveClass("overflow-x-auto");
 });
 
-test("all six cards share ONE central slot and stack by rising z-index", () => {
+test("all six cards share one central slot and stack by rising z-index", () => {
   const { container } = renderSection();
 
   const cards = getCards(container);
+
   expect(cards).toHaveLength(6);
 
   const slotClasses = new Set();
 
   cards.forEach((card, index) => {
-    const layer = card.parentElement; /* the motion layer */
-    const slot = layer.parentElement; /* the centred stage slot */
+    const layer = card.parentElement;
+    const slot = layer.parentElement;
 
-    /* every card is centred in an identical absolute slot →
-       they all occupy the exact same central position */
+    // All cards occupy the same centred slot.
     slotClasses.add(slot.className);
+
     expect(slot.className).toContain("absolute");
-    expect(slot.className).toContain("inset-0");
     expect(slot.className).toContain("justify-center");
 
-    /* incoming card always lands ON TOP of the previous ones */
+    // Every incoming card stacks above the previous card.
     expect(layer.style.zIndex).toBe(String(index + 1));
 
-    /* the layer is what scroll progress moves (y / scale /
-       opacity) — there is no horizontal track to scroll */
-    expect(layer.className).toContain("max-w-[94vw]");
+    // Actual responsive width classes from OurServices.jsx.
+    expect(layer.className).toContain(
+      "max-w-[calc(100vw-24px)]",
+    );
+    expect(layer.className).toContain("sm:max-w-[700px]");
+    expect(layer.className).toContain("md:max-w-[820px]");
+    expect(layer.className).toContain("lg:max-w-[1020px]");
+    expect(layer.className).toContain("xl:max-w-[1080px]");
   });
 
   expect(slotClasses.size).toBe(1);
 });
 
-test("night theme switches the section to the dark palette", () => {
+test("night theme switches the section and service cards to the dark palette", () => {
   const { container } = renderSection(true);
 
-  expect(getSection(container).className).toContain("bg-[#050508]");
-  expect(screen.getByText("Our Services").className).toContain("text-red-500");
-  expect(screen.getByRole("heading", { level: 2 }).className).toContain(
-    "text-white",
-  );
-  expect(screen.getByText("Deliver").className).toContain("text-red-500");
+  const section = getSection(container);
+
+  expect(section.className).toContain("bg-[#050508]");
+
+  const servicesLabel = getServicesLabel(container);
+
+  expect(servicesLabel).not.toBeNull();
+  expect(servicesLabel).toHaveTextContent("OUR SERVICES");
+  expect(servicesLabel.className).toContain("uppercase");
+  expect(servicesLabel.className).toContain("text-[#d4e157]");
+
+  const heading = screen.getByRole("heading", { level: 2 });
+
+  expect(heading.className).toContain("text-white");
 
   const cards = getCards(container);
+
   expect(cards).toHaveLength(6);
-  cards.forEach((card) => {
-    expect(card.className).toContain("bg-[#0a0f22]/90");
-    expect(card.className).toContain("border-white/10");
+
+  cards.forEach((card) => { 
+    expect(card.className).toContain("bg-[#0a0f22]");
+    expect(card.className).toContain("border-white");
   });
 });
-

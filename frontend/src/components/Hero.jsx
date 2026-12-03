@@ -7,6 +7,7 @@ import getThemeColors from "../utils/themeColors";
 import { Link, useNavigate } from "react-router-dom";
 import { getRecaptchaToken } from "./RecaptchaProtection";
 import API_BASE from "../services/apiConfig";
+import BlackFridayBanner from "./ChristmasBanner";
 
 // =========================================================
 // SIGNUP LINKS
@@ -328,12 +329,16 @@ const Hero = () => {
   `;
 
   return (
-    <section
+    <>
+      {/* Black Friday banner - navbar ke neeche, bina overlap ke */}
+      <BlackFridayBanner />
+
+      <section
       className={`
-        relative min-h-[85vh] lg:min-h-screen flex items-center
-        pt-32 sm:pt-32 md:pt-36 lg:pt-36 pb-12 lg:pb-16 px-4 overflow-hidden
-        ${colors.sectionBg}
-      `}
+  relative min-h-0 flex items-center
+  pt-8 sm:pt-10 lg:pt-12 pb-12 lg:pb-16 px-4 overflow-hidden
+  ${colors.sectionBg}
+`}
     >
       <canvas
         ref={canvasRef}
@@ -877,7 +882,8 @@ const Hero = () => {
           </motion.div>
         </div>
       </div>
-    </section>
+      </section>
+    </>
   );
 };
 
